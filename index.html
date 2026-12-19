@@ -1,1 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pawenjoyer.fans — paw enjoyer :3</title>
+  <style>
+    :root {
+      --bg: #12091d;
+      --bg-2: #1c0f2d;
+      --card: rgba(34, 17, 56, 0.92);
+      --card-2: rgba(48, 24, 78, 0.92);
+      --ink: #f7ecff;
+      --muted: #c8aee0;
+      --accent: #f39fd0;
+      --accent-2: #b985ff;
+      --line: rgba(214, 165, 255, 0.32);
+      --line-inner: rgba(243, 159, 208, 0.28);
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(185, 133, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(243, 159, 208, 0.16), transparent 40%),
+        url("./assets/bg/plum-paws.png");
+      background-size: auto, auto, 180px 180px;
+      padding: 24px 14px 56px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 2px dashed var(--line);
+      box-shadow: inset 0 0 0 1px var(--line-inner), 0 12px 32px rgba(0, 0, 0, 0.45);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .pfp-box {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto;
+      border-radius: 22px;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 3px var(--bg-2), 0 0 22px rgba(243, 159, 208, 0.35);
+      overflow: hidden;
+      background: var(--bg-2);
+    }
+
+    .pfp-box::before,
+    .pfp-box::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 28px;
+      height: 28px;
+      background: var(--card-2);
+      border: 2px solid var(--accent);
+      border-radius: 6px 18px 2px 6px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .pfp-box::before { left: 10px; transform: rotate(-18deg); }
+    .pfp-box::after { right: 10px; transform: scaleX(-1) rotate(-18deg); }
+
+    .pfp-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-dot {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #8cffc7;
+      border: 2px solid var(--bg);
+      z-index: 3;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      letter-spacing: 0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent);
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 6px;
+    }
+
+    .group-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+    }
+
+    .stamps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stamps img {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .showcase img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+
+    .controls {
+      display: grid;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    input, textarea, button {
+      font: inherit;
+      color: var(--ink);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 8px 10px;
+    }
+
+    input, textarea { width: 100%; }
+    textarea { min-height: 76px; resize: vertical; }
+
+    button {
+      cursor: pointer;
+      background: linear-gradient(135deg, #6d2fb8, #b84b96);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.secondary {
+      background: var(--card-2);
+      border-color: var(--line);
+    }
+
+    .comments {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .comment {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--line-inner);
+    }
+
+    .comment-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .header, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="panel header">
+      <div class="pfp-box">
+        <img id="pfpImg" src="./assets/pfp/avatar.gif" alt="Custom profile picture" />
+        <span class="status-dot" title="Online"></span>
+      </div>
+      <div>
+        <h1>paw enjoyer :3</h1>
+        <p class="sub">pawenjoyer.fans · Steam64: <code id="steamId">76561198658992458</code></p>
+        <div class="tag-row">
+          <span class="tag">dark plum shrine</span>
+          <span class="tag">paw connoisseur</span>
+          <span class="tag">y2k / neocities</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Showcase GIFs</h2>
+        <div class="showcase">
+          <img src="./assets/gifs/paw-bounce.gif" alt="Paw bounce GIF" />
+          <img src="./assets/gifs/pride-ribbon.gif" alt="Pride ribbon GIF" />
+        </div>
+        <h2 style="margin-top:16px;">Stamps &amp; Blinkies</h2>
+        <div class="stamps">
+          <img src="./assets/stamps/boykisser.png" alt="Boykisser stamp" />
+          <img src="./assets/stamps/femboy.png" alt="Femboy stamp" />
+          <img src="./assets/stamps/paw-addict.gif" alt="Paw addict stamp" />
+        </div>
+      </section>
+
+      <section class="panel controls">
+        <h2>Custom PFP Controls</h2>
+        <label class="hint" for="pfpFile">Upload local GIF/PNG (saved in this browser)</label>
+        <input id="pfpFile" type="file" accept="image/*" />
+        <input id="pfpUrl" type="url" placeholder="Or paste image/GIF URL..." />
+        <div class="row">
+          <button id="applyUrlBtn" type="button">Use URL</button>
+          <button id="resetPfpBtn" class="secondary" type="button">Reset PFP</button>
+        </div>
+        <p class="hint">
+          Live Steam avatar sync needs a Cloudflare Worker proxy so your Steam Web API key stays hidden.
+        </p>
+
+        <h2 style="margin-top:8px;">Steam Group</h2>
+        <div class="group-card">
+          <div>
+            <strong>larpingfurries</strong>
+            <div class="hint">Hardcoded profile group card</div>
+          </div>
+          <span class="tag">MEMBER</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Guestbook &amp; Comment Log</h2>
+      <form id="commentForm" class="controls">
+        <input id="authorInput" type="text" maxlength="32" placeholder="Your name or handle" required />
+        <textarea id="textInput" maxlength="400" placeholder="Leave a paw note..." required></textarea>
+        <div class="row">
+          <button type="submit">Post Comment</button>
+          <button id="exportJsonBtn" class="secondary" type="button">Export .json</button>
+          <button id="exportTxtBtn" class="secondary" type="button">Export .txt</button>
+        </div>
+      </form>
+      <p class="hint">
+        Optional shared backend: set <code>WORKER_URL</code> in the script below to sync comments across visitors via Cloudflare KV.
+      </p>
+      <div id="commentsList" class="comments"></div>
+    </section>
+  </main>
+
+  <script>
+    const WORKER_URL = ""; // e.g. "https://paw-comments.your-sub.workers.dev"
+    const PFP_KEY = "pawenjoyer_pfp_v1";
+    const LOG_KEY = "pawenjoyer_comments_v1";
+    const DEFAULT_PFP = "./assets/pfp/avatar.gif";
+
+    const pfpImg = document.getElementById("pfpImg");
+    const pfpFile = document.getElementById("pfpFile");
+    const pfpUrl = document.getElementById("pfpUrl");
+    const commentsList = document.getElementById("commentsList");
+
+    function setPfp(src) {
+      pfpImg.src = src || DEFAULT_PFP;
+    }
+
+    const savedPfp = localStorage.getItem(PFP_KEY);
+    if (savedPfp) setPfp(savedPfp);
+
+    pfpFile.addEventListener("change", () => {
+      const file = pfpFile.files?.[0];
+      if (!file || file.size > 2 * 1024 * 1024) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(PFP_KEY, reader.result);
+        setPfp(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("applyUrlBtn").addEventListener("click", () => {
+      const url = pfpUrl.value.trim();
+      if (!url) return;
+      localStorage.setItem(PFP_KEY, url);
+      setPfp(url);
+    });
+
+    document.getElementById("resetPfpBtn").addEventListener("click", () => {
+      localStorage.removeItem(PFP_KEY);
+      pfpUrl.value = "";
+      setPfp(DEFAULT_PFP);
+    });
+
+    function readLocalLog() {
+      try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function writeLocalLog(items) {
+      localStorage.setItem(LOG_KEY, JSON.stringify(items));
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderComments(items) {
+      if (!items.length) {
+        commentsList.innerHTML = '<p class="hint">No comments yet — be the first :3</p>';
+        return;
+      }
+      commentsList.innerHTML = items.map((c) => `
+        <article class="comment">
+          <div class="comment-meta">
+            <strong>${escapeHtml(c.author)}</strong>
+            <span>${escapeHtml(new Date(c.ts).toLocaleString())}</span>
+          </div>
+          <div>${escapeHtml(c.text)}</div>
+        </article>
+      `).join("");
+    }
+
+    async function loadComments() {
+      let items = readLocalLog();
+      if (WORKER_URL) {
+        try {
+          const res = await fetch(WORKER_URL);
+          if (res.ok) {
+            items = await res.json();
+            writeLocalLog(items);
+          }
+        } catch {}
+      }
+      renderComments(items);
+      return items;
+    }
+
+    document.getElementById("commentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const author = document.getElementById("authorInput").value.trim();
+      const text = document.getElementById("textInput").value.trim();
+      if (!author || !text) return;
+
+      const entry = { author, text, ts: new Date().toISOString() };
+      const items = [entry, ...readLocalLog()].slice(0, 200);
+      writeLocalLog(items);
+      renderComments(items);
+
+      if (WORKER_URL) {
+        try {
+          await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry),
+          });
+          await loadComments();
+        } catch {}
+      }
+
+      document.getElementById("textInput").value = "";
+    });
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      downloadFile("pawenjoyer-comments.json", JSON.stringify(readLocalLog(), null, 2), "application/json");
+    });
+
+    document.getElementById("exportTxtBtn").addEventListener("click", () => {
+      const lines = readLocalLog().map((c) => `[${c.ts}] ${c.author}: ${c.text}`).join("\n");
+      downloadFile("pawenjoyer-comments.txt", lines, "text/plain");
+    });
+
+    loadComments();
+  </script>
+</body>
+</html>
