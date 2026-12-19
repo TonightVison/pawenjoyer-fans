@@ -655,8 +655,29 @@
       4: "Snooze", 5: "Looking to Trade", 6: "Looking to Play"
     };
 
+    const FALLBACK_AVATAR_SVG =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='4' fill='%232a183b'/%3E%3Cellipse cx='18' cy='22' rx='7' ry='5.5' fill='%23e8a4c9'/%3E%3Ccircle cx='10.5' cy='14' r='2.8' fill='%23e8a4c9'/%3E%3Ccircle cx='15.2' cy='10' r='2.8' fill='%23e8a4c9'/%3E%3Ccircle cx='20.8' cy='10' r='2.8' fill='%23e8a4c9'/%3E%3Ccircle cx='25.5' cy='14' r='2.8' fill='%23e8a4c9'/%3E%3C/svg%3E";
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function getGameDisplayName(g) {
       return (g && (g.name || g.title)) || `App ${g.appid}`;
+    }
+
+    function getGameIconUrl(g) {
+      if (g && g.img_icon_url && g.appid) {
+        return `https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/${g.img_icon_url}.jpg`;
+      }
+      if (g && g.appid) {
+        return `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`;
+      }
+      return FALLBACK_AVATAR_SVG;
     }
 
     function showToast(msg) {
@@ -729,8 +750,8 @@
       const pins = getGifPins();
       grid.innerHTML = pins.map((p, idx) => `
         <div class="polaroid" style="transform: rotate(${((idx % 3) - 1) * 2}deg)">
-          <img src="${p.url}" alt="${p.caption || "pin"}" class="h-24 w-full rounded-sm object-cover" onerror="this.src='https://placehold.co/160x120/2b1a3a/e8a4c9?text=pin'" />
-          <div class="mt-1.5 truncate text-center font-retro text-sm text-[#e8a4c9]">${p.caption || ""}</div>
+          <img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.caption || "pin")}" class="h-24 w-full rounded-sm object-cover" onerror="this.src='https://placehold.co/160x120/2b1a3a/e8a4c9?text=pin'" />
+          <div class="mt-1.5 truncate text-center font-retro text-sm text-[#e8a4c9]">${escapeHtml(p.caption || "")}</div>
         </div>
       `).join("");
     }
@@ -758,25 +779,37 @@
     }
 
     function renderComments() {
-      const local = getLocalComments();
-      const combined = [...local, ...latestSteamComments];
+      const local = getLocalComments().map(c => ({ ...c, isLocal: true }));
+      const steam = latestSteamComments.map(c => ({ ...c, isLocal: false }));
+      const combined = [...local, ...steam];
       const list = document.getElementById("comment-list");
       const drawer = document.getElementById("comment-log-drawer");
       document.getElementById("log-count").textContent = String(combined.length);
 
       list.innerHTML = combined.length
-        ? combined.map(c => `
-            <div class="lace-box p-2.5 text-xs">
-              <div class="flex justify-between font-bold text-[#e8a4c9]">
-                <span>${c.author || "Steam User"}</span>
-                <span class="font-retro text-sm text-[#9c78b0]">${c.time || ""}</span>
+        ? combined.map(c => {
+            const avatarSrc = c.avatar || c.avatarUrl || FALLBACK_AVATAR_SVG;
+            return `
+              <div class="lace-box flex items-start gap-2.5 p-2.5 text-xs">
+                <img
+                  src="${escapeHtml(avatarSrc)}"
+                  alt="${escapeHtml(c.author || "Steam User")}"
+                  class="h-9 w-9 shrink-0 rounded-sm border border-[#a875c4] bg-[#140b1c] object-cover"
+                  onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2 font-bold text-[#e8a4c9]">
+                    <span class="truncate">${escapeHtml(c.author || "Steam User")}</span>
+                    <span class="shrink-0 font-retro text-sm text-[#9c78b0]">${escapeHtml(c.time || (c.isLocal ? "guestbook" : "Steam"))}</span>
+                  </div>
+                  <p class="mt-1 break-words text-[#f3e6f7]">${escapeHtml(c.text || "")}</p>
+                </div>
               </div>
-              <p class="mt-1 text-[#f3e6f7]">${c.text || ""}</p>
-            </div>
-          `).join("")
+            `;
+          }).join("")
         : `<div class="font-retro text-base text-[#9c78b0]">no comments yet :3</div>`;
 
-      drawer.innerHTML = combined.map(c => `<div>[${c.time || "Steam"}] ${c.author}: ${c.text}</div>`).join("");
+      drawer.innerHTML = combined.map(c => `<div>[${escapeHtml(c.time || "Steam")}] ${escapeHtml(c.author)}: ${escapeHtml(c.text)}</div>`).join("");
     }
 
     function toggleLogDrawer() {
@@ -817,10 +850,22 @@
       document.getElementById("all-games-list").innerHTML = slice.map(g => {
         const hrs = ((g.playtime_forever || 0) / 60).toFixed(1);
         const recent = ((g.playtime_2weeks || 0) / 60).toFixed(1);
+        const iconUrl = getGameIconUrl(g);
+        const fallbackUrl = g?.appid
+          ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`
+          : FALLBACK_AVATAR_SVG;
         return `
-          <div class="flex items-center justify-between rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-1.5 text-xs">
-            <span class="truncate font-bold text-[#f3e6f7]">${getGameDisplayName(g)}</span>
-            <span class="ml-2 shrink-0 font-retro text-sm text-[#e8a4c9]">${hrs}h${Number(recent) > 0 ? ` (${recent}h 2w)` : ""}</span>
+          <div class="flex items-center justify-between gap-2 rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-1.5 text-xs">
+            <div class="flex min-w-0 items-center gap-2">
+              <img
+                src="${escapeHtml(iconUrl)}"
+                alt="${escapeHtml(getGameDisplayName(g))}"
+                class="h-6 w-6 shrink-0 rounded-sm border border-[#5e3875] bg-[#140b1c] object-cover"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(fallbackUrl)}';}else{this.src='${FALLBACK_AVATAR_SVG}';}"
+              />
+              <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(getGameDisplayName(g))}</span>
+            </div>
+            <span class="shrink-0 font-retro text-sm text-[#e8a4c9]">${hrs}h${Number(recent) > 0 ? ` (${recent}h 2w)` : ""}</span>
           </div>
         `;
       }).join("") || `<div class="font-retro text-sm text-[#9c78b0]">no games found</div>`;
@@ -887,12 +932,26 @@
           .slice(0, 4);
 
         document.getElementById("recent-activity-list").innerHTML = recentGames.length
-          ? recentGames.map(g => `
-              <div class="flex items-center justify-between py-2 text-xs">
-                <span class="truncate font-bold text-[#f3e6f7]">${getGameDisplayName(g)}</span>
-                <span class="ml-2 shrink-0 font-retro text-sm text-[#e8a4c9]">${((g.playtime_2weeks || 0) / 60).toFixed(1)}h</span>
-              </div>
-            `).join("")
+          ? recentGames.map(g => {
+              const iconUrl = getGameIconUrl(g);
+              const fallbackUrl = g?.appid
+                ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`
+                : FALLBACK_AVATAR_SVG;
+              return `
+                <div class="flex items-center justify-between gap-2 py-2 text-xs">
+                  <div class="flex min-w-0 items-center gap-2">
+                    <img
+                      src="${escapeHtml(iconUrl)}"
+                      alt="${escapeHtml(getGameDisplayName(g))}"
+                      class="h-6 w-6 shrink-0 rounded-sm border border-[#5e3875] bg-[#140b1c] object-cover"
+                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(fallbackUrl)}';}else{this.src='${FALLBACK_AVATAR_SVG}';}"
+                    />
+                    <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(getGameDisplayName(g))}</span>
+                  </div>
+                  <span class="shrink-0 font-retro text-sm text-[#e8a4c9]">${((g.playtime_2weeks || 0) / 60).toFixed(1)}h</span>
+                </div>
+              `;
+            }).join("")
           : `<div class="py-2 font-retro text-sm text-[#9c78b0]">no recent activity</div>`;
 
         renderGames();
