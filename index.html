@@ -44,7 +44,6 @@
       font-family: 'Nunito', Verdana, Tahoma, sans-serif;
       color: var(--ink);
       background-color: var(--bg-deep);
-      /* Subtle deep plum gradient layered with tiled dark purple SVG furry paw prints */
       background-image:
         radial-gradient(circle at 20% 10%, rgba(168, 117, 196, 0.14), transparent 45%),
         radial-gradient(circle at 85% 30%, rgba(232, 164, 201, 0.10), transparent 50%),
@@ -53,7 +52,6 @@
       overflow-x: hidden;
     }
 
-    /* Cozy dark lavender & plum side borders */
     .thigh-high-strip-left,
     .thigh-high-strip-right {
       position: fixed;
@@ -71,22 +69,12 @@
       );
       opacity: 0.9;
     }
-    .thigh-high-strip-left {
-      left: 0;
-      border-right: 1px solid var(--lavender);
-    }
-    .thigh-high-strip-right {
-      right: 0;
-      border-left: 1px solid var(--lavender);
-    }
+    .thigh-high-strip-left { left: 0; border-right: 1px solid var(--lavender); }
+    .thigh-high-strip-right { right: 0; border-left: 1px solid var(--lavender); }
     @media (max-width: 640px) {
-      .thigh-high-strip-left,
-      .thigh-high-strip-right {
-        width: 5px;
-      }
+      .thigh-high-strip-left, .thigh-high-strip-right { width: 5px; }
     }
 
-    /* Classic Y2K dark amethyst window box */
     .y2k-box {
       background: var(--panel-bg);
       border: 2px solid var(--border-dark);
@@ -99,7 +87,6 @@
       position: relative;
     }
 
-    /* Online status ring around the avatar image */
     .avatar-ring {
       box-shadow:
         0 0 0 2px #180e22,
@@ -107,7 +94,6 @@
         0 0 14px rgba(92, 230, 159, 0.35);
     }
 
-    /* Subtle dark lace trim bar */
     .lace-ruffle {
       height: 8px;
       background-image: radial-gradient(circle at 8px 0px, rgba(168, 117, 196, 0.4) 5px, transparent 5.5px);
@@ -116,7 +102,6 @@
       border-bottom: 1px dashed var(--lavender);
     }
 
-    /* Muted plum & dusty pink horizontal stripe divider */
     .sock-stripe {
       height: 6px;
       background: repeating-linear-gradient(
@@ -139,14 +124,12 @@
       border-radius: 6px 6px 0 0;
     }
 
-    /* Dotted lace inner box */
     .lace-box {
       background: var(--panel-inner);
       border: 1px dashed var(--lavender);
       border-radius: 6px;
     }
 
-    /* Dark glossy Y2K button */
     .y2k-btn {
       background: linear-gradient(180deg, #4b2b66 0%, #341c49 100%);
       border: 1px solid var(--lavender);
@@ -160,46 +143,27 @@
       background: linear-gradient(180deg, #5d367d 0%, #41235c 100%);
       border-color: var(--pink-muted);
     }
-    .y2k-btn:active {
-      transform: translate(1px, 1px);
-    }
+    .y2k-btn:active { transform: translate(1px, 1px); }
 
-    /* Muted pride ribbon strips */
     .pride-rainbow {
       height: 4px;
       background: linear-gradient(90deg,
-        #d97892 0% 16.6%,
-        #dca476 16.6% 33.3%,
-        #dfd083 33.3% 50%,
-        #7ec4a2 50% 66.6%,
-        #78a9d9 66.6% 83.3%,
-        #a984d9 83.3% 100%
+        #d97892 0% 16.6%, #dca476 16.6% 33.3%, #dfd083 33.3% 50%,
+        #7ec4a2 50% 66.6%, #78a9d9 66.6% 83.3%, #a984d9 83.3% 100%
       );
       opacity: 0.85;
     }
     .pride-femboy {
       height: 4px;
       background: linear-gradient(90deg,
-        #d995bc 0% 14.2%,
-        #e8c2d8 14.2% 28.4%,
-        #ede3f0 28.4% 42.6%,
-        #8ebcd9 42.6% 57.4%,
-        #ede3f0 57.4% 71.6%,
-        #e8c2d8 71.6% 85.8%,
-        #d995bc 85.8% 100%
+        #d995bc 0% 14.2%, #e8c2d8 14.2% 28.4%, #ede3f0 28.4% 42.6%,
+        #8ebcd9 42.6% 57.4%, #ede3f0 57.4% 71.6%, #e8c2d8 71.6% 85.8%, #d995bc 85.8% 100%
       );
       opacity: 0.85;
     }
 
-    /* Muted lavender/pink XP bar */
     .xp-stripe {
-      background: repeating-linear-gradient(
-        -45deg,
-        #a875c4,
-        #a875c4 8px,
-        #e8a4c9 8px,
-        #e8a4c9 16px
-      );
+      background: repeating-linear-gradient(-45deg, #a875c4, #a875c4 8px, #e8a4c9 8px, #e8a4c9 16px);
       animation: moveStripe 1.6s linear infinite;
       background-size: 22.6px 22.6px;
     }
@@ -208,7 +172,6 @@
       to { background-position: 22.6px 0; }
     }
 
-    /* Handmade pixel blinkie stamps (slightly muted for dark mode) */
     .blinkie {
       display: inline-flex;
       align-items: center;
@@ -252,7 +215,6 @@
       100% { background-position: 200% 0; }
     }
 
-    /* Polaroid / taped GIF sticker frame */
     .polaroid {
       background: #2b1a3a;
       border: 1px solid var(--lavender);
@@ -279,21 +241,17 @@
       border: 1px solid rgba(168, 117, 196, 0.6);
     }
 
-    /* Subtle marquee bar */
     .marquee-track {
       display: flex;
       width: max-content;
       animation: marqueeScroll 26s linear infinite;
     }
-    .marquee-wrap:hover .marquee-track {
-      animation-play-state: paused;
-    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Cute paw trail particle */
     .paw-trail {
       position: fixed;
       pointer-events: none;
@@ -305,7 +263,6 @@
       100% { opacity: 0; transform: translate(-50%, -90%) scale(1.2) rotate(var(--rot)); }
     }
 
-    /* Dark plum scrollbar */
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: #160c1f; border-left: 1px solid #3d2452; }
     ::-webkit-scrollbar-thumb {
@@ -313,18 +270,13 @@
       border: 2px solid #160c1f;
       border-radius: 6px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #8d5cb0;
-    }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-12">
 
-  <!-- Cozy dark lavender & plum side borders -->
   <div class="thigh-high-strip-left" aria-hidden="true"></div>
   <div class="thigh-high-strip-right" aria-hidden="true"></div>
 
-  <!-- Toast notification -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 rounded border border-[#e8a4c9] bg-[#2a183b] px-4 py-2 font-retro text-lg text-[#f3e6f7] shadow-[3px_3px_0_rgba(8,3,14,0.75)]">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="#e8a4c9" aria-hidden="true">
       <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/>
@@ -334,10 +286,9 @@
     <span id="toast-msg">saved! :3</span>
   </div>
 
-  <!-- Main Centered Classic Steam Profile Container -->
   <div class="mx-auto max-w-[980px] px-4 pt-4 sm:px-6 sm:pt-6">
 
-    <!-- Steam-style Top Bar with Pride Ribbons & Marquee -->
+    <!-- Top Bar -->
     <div class="y2k-box mb-5 overflow-hidden">
       <div class="pride-rainbow"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 bg-[#1a0f24] px-3 py-1.5 text-xs font-bold text-[#c4a3d4]">
@@ -360,71 +311,27 @@
       <div class="pride-femboy"></div>
     </div>
 
-    <!-- Collar & Bell / Heart Header Accent Divider -->
-    <div class="mb-4 flex items-center justify-center gap-3 px-2" aria-hidden="true">
-      <div class="h-2.5 flex-1 rounded-full border border-[#a875c4] bg-gradient-to-b from-[#4f2f6b] to-[#2d1840]"></div>
-      <div class="flex flex-col items-center">
-        <svg class="mb-0.5" width="16" height="12" viewBox="0 0 24 20" fill="#e8a4c9">
-          <path d="M12 19s-7-4.5-9.5-9C.5 6 3 2 7 2c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/>
-        </svg>
-        <svg class="-mt-1 drop-shadow" width="26" height="26" viewBox="0 0 28 28">
-          <circle cx="14" cy="14" r="10" fill="#d4b875" stroke="#5e3875" stroke-width="2.2"/>
-          <path d="M7 15h14" stroke="#3b2250" stroke-width="1.6"/>
-          <circle cx="14" cy="16" r="2" fill="#21142d"/>
-          <line x1="14" y1="18" x2="14" y2="23" stroke="#21142d" stroke-width="2"/>
-          <circle cx="11" cy="10" r="1.5" fill="#fff6d6"/>
-        </svg>
-      </div>
-      <div class="h-2.5 flex-1 rounded-full border border-[#a875c4] bg-gradient-to-b from-[#4f2f6b] to-[#2d1840]"></div>
-    </div>
-
-    <!-- ======================================================= -->
-    <!-- PROFILE HEADER BANNER (Modded Steam + Cat Ears Frame)   -->
-    <!-- ======================================================= -->
+    <!-- Header -->
     <header class="y2k-box overflow-hidden">
       <div class="lace-ruffle"></div>
-      <!-- Subtle corner decorative paw print SVG -->
-      <svg class="pointer-events-none absolute right-5 top-6 opacity-10" width="52" height="52" viewBox="0 0 64 64" fill="#e8a4c9" aria-hidden="true">
-        <ellipse cx="32" cy="41" rx="14" ry="11"/>
-        <circle cx="15" cy="24" r="6"/><circle cx="26" cy="15" r="6"/>
-        <circle cx="38" cy="15" r="6"/><circle cx="49" cy="24" r="6"/>
-      </svg>
-
       <div class="p-4 sm:p-6">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <!-- Left: Cat-eared Avatar + Identity -->
           <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-            <!-- Avatar Frame with inline SVG Cat Ears -->
             <div class="relative mt-4 shrink-0 sm:mt-0">
-              <svg class="pointer-events-none absolute -top-6 left-0 z-10 h-9 w-full" viewBox="0 0 120 36" aria-hidden="true">
-                <!-- Left ear -->
-                <path d="M10 34 L24 2 L48 26 Z" fill="#46285e" stroke="#a875c4" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M18 28 L26 10 L39 24 Z" fill="#d98db5"/>
-                <!-- Right ear -->
-                <path d="M72 26 L96 2 L110 34 Z" fill="#46285e" stroke="#a875c4" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M81 24 L94 10 L102 28 Z" fill="#d98db5"/>
-              </svg>
               <div class="rounded border-2 border-[#a875c4] bg-[#180e22] p-1 shadow-[3px_3px_0_rgba(8,3,14,0.65)]">
                 <img
                   id="profile-avatar-img"
-                  src="https://placehold.co/184x184/2a183b/e8a4c9?text=paw+:3"
+                  src="test.jpg"
                   alt="paw enjoyer :3 avatar"
                   class="avatar-ring h-28 w-28 rounded-sm object-cover sm:h-32 sm:w-32"
                   onerror="this.src='https://placehold.co/184x184/2a183b/e8a4c9?text=paw+:3'"
                 />
               </div>
-              <!-- Little collar bell SVG -->
-              <svg class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 drop-shadow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="8" fill="#d4b875" stroke="#5e3875" stroke-width="2"/>
-                <circle cx="12" cy="13" r="1.8" fill="#21142d"/>
-                <line x1="12" y1="14.5" x2="12" y2="19.5" stroke="#21142d" stroke-width="2"/>
-              </svg>
             </div>
 
-            <!-- Name & Info -->
             <div>
               <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                <h1 class="font-pixel text-xl font-bold tracking-tight text-[#f0d8f7] sm:text-2xl">
+                <h1 id="steam-persona-name" class="font-pixel text-xl font-bold tracking-tight text-[#f0d8f7] sm:text-2xl">
                   paw enjoyer :3
                 </h1>
                 <span class="rounded border border-[#a875c4] bg-[#2f1b42] px-2 py-0.5 font-retro text-base leading-none text-[#e8a4c9]">
@@ -436,54 +343,34 @@
                 19 &bull; Same Rig, Different Account &bull; uwu
               </p>
 
-              <!-- Online indicator -->
               <div class="mt-1.5 flex items-center justify-center gap-2 text-xs font-bold text-[#7ad9a8] sm:justify-start">
-                <span class="inline-block h-2.5 w-2.5 rounded-full border border-[#2a6e4a] bg-[#5ce69f]"></span>
-                <span>Currently Online</span>
+                <span id="steam-status-dot" class="inline-block h-2.5 w-2.5 rounded-full border border-[#2a6e4a] bg-[#5ce69f]"></span>
+                <span id="steam-status-text">Currently Online</span>
                 <span class="text-[#78538f]">|</span>
-                <span class="font-retro text-base text-[#b897c9]">last seen: right meow ^w^</span>
+                <span id="steam-game-text" class="font-retro text-base text-[#b897c9]">syncing steam...</span>
               </div>
 
-              <!-- Handmade CSS/SVG Blinkie Pride Stamps -->
               <div class="mt-3 flex flex-wrap justify-center gap-1.5 sm:justify-start">
-                <span class="blinkie blinkie-mlm">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#c979a3"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>
-                  MLM / gay pride
-                </span>
-                <span class="blinkie blinkie-femboy">
-                  certified femboy
-                </span>
-                <span class="blinkie blinkie-rainbow">
-                  boykisser
-                </span>
-                <span class="blinkie blinkie-pink">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#1c0b26"><ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/></svg>
-                  paw addict
-                </span>
+                <span class="blinkie blinkie-mlm">MLM / gay pride</span>
+                <span class="blinkie blinkie-femboy">certified femboy</span>
+                <span class="blinkie blinkie-rainbow">boykisser</span>
+                <span class="blinkie blinkie-pink">paw addict</span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Level 40 Badge & XP Bar -->
           <div class="flex flex-col items-center gap-2 sm:items-end">
             <div class="flex items-center gap-2.5">
               <span class="font-pixel text-xs text-[#e8a4c9]">LVL</span>
-              <div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#e8a4c9] bg-[#180e22] font-pixel text-lg font-bold text-[#f3e6f7] shadow-[inset_0_0_0_2px_#5e3875,2px_2px_0_rgba(8,3,14,0.6)]">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#e8a4c9] bg-[#180e22] font-pixel text-lg font-bold text-[#f3e6f7]">
                 40
               </div>
             </div>
-            <div class="w-40">
-              <div class="mb-0.5 flex justify-between font-retro text-sm leading-none text-[#c4a3d4]">
-                <span>XP 4,020</span>
-                <span>&gt;w&lt;</span>
-              </div>
-              <div class="h-3 w-full overflow-hidden rounded-sm border border-[#a875c4] bg-[#140b1c]">
-                <div class="xp-stripe h-full w-[72%]"></div>
-              </div>
+            <div class="w-44 font-retro text-sm text-[#9c78b0] sm:text-right">
+              steam64: <span id="steam64-display">76561198658992458</span>
             </div>
-            <div class="font-retro text-sm text-[#9c78b0]">steam_id: pawjobsenjoyerxD</div>
             <button type="button" onclick="toggleModal('avatar-modal', true)" class="y2k-btn mt-1 px-2.5 py-1 font-pixel text-[9px]">
-              edit avatar / steam64
+              edit avatar / worker
             </button>
           </div>
         </div>
@@ -491,45 +378,24 @@
       <div class="sock-stripe"></div>
     </header>
 
-    <!-- ======================================================= -->
-    <!-- CLASSIC TWO-COLUMN STEAM LAYOUT                         -->
-    <!-- ======================================================= -->
+    <!-- Main Two-Column Grid -->
     <main class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-
-      <!-- ============================= -->
-      <!-- LEFT COLUMN (Showcases/Games) -->
-      <!-- ============================= -->
       <div class="flex flex-col gap-6 lg:col-span-8">
 
-        <!-- 1. Custom Steam Bio Box -->
+        <!-- Bio & PC Specs -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between">
-            <h2 class="flex items-center gap-2 font-pixel text-xs tracking-wide">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="#e8a4c9"><ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/></svg>
-              hiii
-            </h2>
+            <h2 class="font-pixel text-xs tracking-wide">hiii</h2>
             <span class="font-retro text-base text-[#c4a3d4]">custom info box :3</span>
           </div>
           <div class="lace-ruffle"></div>
           <div class="space-y-3.5 p-4 text-sm">
             <p class="text-base font-extrabold text-[#e8a4c9]">hiya, im paw ^w^</p>
-
-            <div>
-              <div class="mb-1.5 font-pixel text-[10px] text-[#a875c4]">:: ROTATION ::</div>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-0.5 text-xs font-bold text-[#e5d1ee]">Counter-Strike 2</span>
-                <span class="rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-0.5 text-xs font-bold text-[#e5d1ee]">Team Fortress 2</span>
-                <span class="rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-0.5 text-xs font-bold text-[#e5d1ee]">Left 4 Dead 2</span>
-                <span class="rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-0.5 text-xs font-bold text-[#e5d1ee]">VRChat</span>
-                <span class="rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-0.5 text-xs font-bold text-[#e5d1ee]">Minecraft</span>
-              </div>
-            </div>
-
             <div class="lace-box p-3">
               <div class="mb-1.5 font-pixel text-[10px] text-[#a875c4]">:: PC SPECS ::</div>
               <div class="grid grid-cols-1 gap-x-4 gap-y-1 font-retro text-lg leading-snug text-[#e8dbf0] sm:grid-cols-2">
                 <div><span class="text-[#e8a4c9]">CPU:</span> Ryzen 7 5800XT @ 4.66 GHz</div>
-                <div><span class="text-[#e8a4c9]">GPU:</span> GTX 1660 (6GB)</div>
+                <div><span class="text-[#e8a4c9]">GPU:</span> RTX 4070 (12GB)</div>
                 <div><span class="text-[#e8a4c9]">RAM:</span> 32GB DDR4</div>
                 <div><span class="text-[#e8a4c9]">OS:</span> Windows 11</div>
                 <div><span class="text-[#e8a4c9]">Mouse:</span> Razer Basilisk V3</div>
@@ -539,7 +405,7 @@
           </div>
         </section>
 
-        <!-- 2. Favorite Game Showcase (Real Steam CDN Header) -->
+        <!-- Favorite Game Showcase -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between">
             <h2 class="font-pixel text-xs tracking-wide">Favorite Game Showcase</h2>
@@ -547,121 +413,69 @@
           </div>
           <div class="p-4">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <div class="shrink-0 overflow-hidden rounded border border-[#a875c4] bg-[#140b1c] shadow-[2px_2px_0_rgba(8,3,14,0.6)]">
-                <img
-                  src="https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg"
-                  alt="Team Fortress 2"
-                  class="h-24 w-full object-cover sm:w-52"
-                  onerror="this.src='https://placehold.co/460x215/2a183b/e8a4c9?text=Team+Fortress+2'"
-                />
-              </div>
+              <img
+                src="team fortress 2.jpg"
+                alt="Team Fortress 2"
+                class="h-24 w-full shrink-0 rounded border border-[#a875c4] object-cover sm:w-52"
+                onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg'"
+              />
               <div class="flex-1">
                 <h3 class="font-pixel text-base text-[#f0d8f7]">Team Fortress 2</h3>
                 <div class="mt-2 flex flex-wrap gap-5">
                   <div>
-                    <div class="font-pixel text-lg text-[#e8a4c9]">204</div>
+                    <div id="showcase-hours" class="font-pixel text-lg text-[#e8a4c9]">204</div>
                     <div class="text-[11px] font-bold text-[#c4a3d4]">Hours played</div>
                   </div>
                   <div>
-                    <div class="font-pixel text-lg text-[#a875c4]">72 / 516</div>
+                    <div id="showcase-ach" class="font-pixel text-lg text-[#a875c4]">72 / 520</div>
                     <div class="text-[11px] font-bold text-[#c4a3d4]">Achievements</div>
                   </div>
                 </div>
                 <div class="mt-2.5">
                   <div class="mb-0.5 flex justify-between font-retro text-sm text-[#c4a3d4]">
                     <span>Achievement Progress</span>
-                    <span>14%</span>
+                    <span id="showcase-ach-pct">14%</span>
                   </div>
                   <div class="h-3 w-full overflow-hidden rounded-sm border border-[#a875c4] bg-[#140b1c]">
-                    <div class="xp-stripe h-full w-[14%]"></div>
+                    <div id="showcase-ach-bar" class="xp-stripe h-full w-[14%]"></div>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Rotation Mini Header Strip (Real Steam CDN Artwork) -->
-            <div class="mt-4 border-t border-dashed border-[#5e3875] pt-3">
-              <div class="mb-2 font-pixel text-[9px] text-[#a875c4]">ALSO IN MY ROTATION :3</div>
-              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg" alt="TF2" class="h-12 w-full object-cover" onerror="this.src='https://placehold.co/230x107/2a183b/e8a4c9?text=TF2'" />
-                  <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">TF2</div>
-                </div>
-                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg" alt="Terraria" class="h-12 w-full object-cover" onerror="this.src='https://placehold.co/230x107/2a183b/e8a4c9?text=Terraria'" />
-                  <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">Terraria</div>
-                </div>
-                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="Counter-Strike 2" class="h-12 w-full object-cover" onerror="this.src='https://placehold.co/230x107/2a183b/e8a4c9?text=CS2'" />
-                  <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">CS2</div>
-                </div>
-                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg" alt="Left 4 Dead 2" class="h-12 w-full object-cover" onerror="this.src='https://placehold.co/230x107/2a183b/e8a4c9?text=L4D2'" />
-                  <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">L4D2</div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- 3. Recent Activity (Exact Stats + Real Headers) -->
+        <!-- Recent Activity -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between">
             <h2 class="font-pixel text-xs tracking-wide">Recent Activity</h2>
-            <span class="font-retro text-base text-[#c4a3d4]">521.7 hours past 2 weeks</span>
+            <span id="recent-activity-hours" class="font-retro text-base text-[#c4a3d4]">syncing...</span>
           </div>
-          <div class="divide-y divide-dashed divide-[#5e3875] p-3">
-            <!-- TF2 -->
-            <div class="flex flex-col gap-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-              <div class="flex items-center gap-3">
-                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg" alt="Team Fortress 2"
-                     class="h-14 w-32 shrink-0 rounded border border-[#a875c4] object-cover"
-                     onerror="this.src='https://placehold.co/230x107/2a183b/e8a4c9?text=TF2'" />
-                <div>
-                  <div class="text-sm font-extrabold text-[#f3e6f7]">Team Fortress 2</div>
-                  <div class="font-retro text-base leading-tight text-[#c4a3d4]">204 hrs on record &bull; last played Dec 19</div>
-                </div>
-              </div>
-              <span class="self-start rounded border border-[#a875c4] bg-[#2e1b40] px-2.5 py-0.5 font-retro text-base text-[#e8a4c9] sm:self-auto">
-                72 / 516 ach.
-              </span>
-            </div>
+          <div id="recent-activity-list" class="divide-y divide-dashed divide-[#5e3875] p-3"></div>
+        </section>
 
-            <!-- PAWSHOT -->
-            <div class="flex flex-col gap-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-              <div class="flex items-center gap-3">
-                <div class="flex h-14 w-32 shrink-0 items-center justify-center rounded border border-[#a875c4] bg-[#361e4a] font-pixel text-xs text-[#e8a4c9]">
-                  PAWSHOT
-                </div>
-                <div>
-                  <div class="text-sm font-extrabold text-[#f3e6f7]">PAWSHOT</div>
-                  <div class="font-retro text-base leading-tight text-[#c4a3d4]">69 hrs on record &bull; last played Dec 19</div>
-                </div>
-              </div>
-              <span class="self-start rounded border border-[#7c5c9c] bg-[#241633] px-2.5 py-0.5 font-retro text-base text-[#c4a3d4] sm:self-auto">
-                26 / 74 ach.
-              </span>
+        <!-- All Steam Games -->
+        <section class="y2k-box overflow-hidden">
+          <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-pixel text-xs tracking-wide">All Steam Games</h2>
+            <span id="library-summary" class="font-retro text-base text-[#c4a3d4]">syncing...</span>
+          </div>
+          <div class="p-4">
+            <div class="mb-3 flex flex-col gap-2 sm:flex-row">
+              <input id="game-search" type="text" placeholder="search games..."
+                class="flex-1 rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394]" />
+              <select id="game-sort"
+                class="rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7]">
+                <option value="forever">most hours (all-time)</option>
+                <option value="2weeks">most hours (2 weeks)</option>
+                <option value="name">name (a-z)</option>
+              </select>
             </div>
-
-            <!-- Terraria -->
-            <div class="flex flex-col gap-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-              <div class="flex items-center gap-3">
-                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg" alt="Terraria"
-                     class="h-14 w-32 shrink-0 rounded border border-[#a875c4] object-cover"
-                     onerror="this.src='https://placehold.co/230x107/2a183b/e8a4c9?text=Terraria'" />
-                <div>
-                  <div class="text-sm font-extrabold text-[#f3e6f7]">Terraria</div>
-                  <div class="font-retro text-base leading-tight text-[#c4a3d4]">72 hrs on record &bull; last played Dec 19</div>
-                </div>
-              </div>
-              <span class="self-start rounded border border-[#4c7a63] bg-[#162920] px-2.5 py-0.5 font-retro text-base text-[#8ad1ad] sm:self-auto">
-                0 / 137 ach.
-              </span>
-            </div>
+            <div id="all-games-list" class="max-h-80 space-y-1.5 overflow-y-auto pr-1"></div>
           </div>
         </section>
 
-        <!-- 4. Interactive GIF / Stamp Wall (Taped Polaroid Frames) -->
+        <!-- GIF Wall -->
         <section id="gif-wall" class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">GIF &amp; Stamp Wall :3</h2>
@@ -671,638 +485,329 @@
           </div>
           <div class="sock-stripe"></div>
           <div class="p-4">
-            <p class="mb-3 font-retro text-base text-[#c4a3d4]">
-              paste any direct gif/image link to tape it onto ur wall (saved in ur browser) &gt;w&lt;
-            </p>
-            <div id="gif-grid" class="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4">
-              <!-- Populated by JS -->
-            </div>
+            <div id="gif-grid" class="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4"></div>
           </div>
         </section>
 
-        <!-- 5. Persistent Guestbook / Comment Section + Log Drawer -->
+        <!-- Guestbook -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">Guestbook &amp; Comments</h2>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="toggleLogDrawer()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
-                comment log (<span id="log-count">0</span>)
-              </button>
-            </div>
+            <button type="button" onclick="toggleLogDrawer()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
+              comment log (<span id="log-count">0</span>)
+            </button>
           </div>
           <div class="lace-ruffle"></div>
           <div class="p-4">
-            <!-- Post Form -->
             <form id="comment-form" class="mb-4 flex flex-col gap-2 sm:flex-row">
-              <input
-                id="comment-author"
-                type="text"
-                placeholder="ur name :3"
-                maxlength="28"
-                class="rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394] focus:border-[#e8a4c9] focus:outline-none sm:w-36"
-              />
-              <input
-                id="comment-text"
-                type="text"
-                placeholder="leave a comment nya~..."
-                maxlength="160"
-                required
-                class="flex-1 rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394] focus:border-[#e8a4c9] focus:outline-none"
-              />
-              <button type="submit" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">
-                POST
-              </button>
+              <input id="comment-author" type="text" placeholder="ur name :3" maxlength="28"
+                class="rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394] sm:w-40" />
+              <input id="comment-text" type="text" placeholder="leave a paw print or comment..." maxlength="240"
+                class="flex-1 rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394]" />
+              <button type="submit" class="y2k-btn px-3 py-1.5 font-pixel text-[10px]">post</button>
             </form>
-
-            <!-- Collapsible Comment Log Viewer & Export Panel -->
-            <div id="log-drawer" class="lace-box mb-4 hidden p-3">
-              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <div class="font-pixel text-[10px] text-[#e8a4c9]">ACTIVITY LOG HISTORY</div>
-                <div class="flex gap-1.5">
-                  <button type="button" onclick="exportLog('txt')" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
-                    export .txt
-                  </button>
-                  <button type="button" onclick="exportLog('json')" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
-                    export .json
-                  </button>
-                </div>
-              </div>
-              <pre id="log-viewer" class="max-h-44 overflow-auto rounded border border-[#5e3875] bg-[#120a1a] p-2 font-retro text-sm leading-snug text-[#d9c1e6]"></pre>
-            </div>
-
-            <!-- Visible Comment List -->
-            <div id="comments-list" class="space-y-2.5">
-              <!-- Populated by JS -->
-            </div>
+            <div id="comment-list" class="space-y-2"></div>
+            <div id="comment-log-drawer" class="lace-box mt-3 hidden p-3 font-retro text-base text-[#c4a3d4]"></div>
           </div>
         </section>
+
       </div>
 
-      <!-- ============================= -->
-      <!-- RIGHT SIDEBAR (Metadata)      -->
-      <!-- ============================= -->
+      <!-- Right Column -->
       <aside class="flex flex-col gap-6 lg:col-span-4">
-
-        <!-- Status & Counts Box -->
         <section class="y2k-box overflow-hidden">
-          <div class="y2k-header">
-            <h2 class="font-pixel text-xs tracking-wide">Profile Stats</h2>
-          </div>
-          <div class="lace-ruffle"></div>
-          <div class="p-4">
-            <div class="text-sm font-extrabold text-[#7ad9a8]">Currently Online</div>
-            <div class="font-retro text-base text-[#c4a3d4]">feeling cozy &amp; gay tonight :3</div>
-
-            <div class="mt-3 space-y-2 text-xs font-bold">
-              <div class="flex items-center justify-between border-b border-dashed border-[#5e3875] pb-1.5">
-                <span class="text-[#c4a3d4]">Profile Awards</span>
-                <span class="font-pixel text-xs text-[#e8a4c9]">12</span>
-              </div>
-              <div class="flex items-center justify-between border-b border-dashed border-[#5e3875] pb-1.5">
-                <span class="text-[#c4a3d4]">Badges</span>
-                <span class="font-pixel text-xs text-[#e8a4c9]">24</span>
-              </div>
-              <div class="flex items-center justify-between border-b border-dashed border-[#5e3875] pb-1.5">
-                <span class="text-[#c4a3d4]">Games</span>
-                <span class="font-pixel text-xs text-[#e8a4c9]">10</span>
-              </div>
-              <div class="flex items-center justify-between border-b border-dashed border-[#5e3875] pb-1.5">
-                <span class="text-[#c4a3d4]">Videos</span>
-                <span class="font-pixel text-xs text-[#e8a4c9]">2</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-[#c4a3d4]">Artwork</span>
-                <span class="font-pixel text-xs text-[#e8a4c9]">1</span>
-              </div>
+          <div class="y2k-header"><h2 class="font-pixel text-xs tracking-wide">Profile Stats</h2></div>
+          <div class="space-y-2 p-4 text-xs font-bold">
+            <div class="flex justify-between border-b border-dashed border-[#5e3875] pb-1">
+              <span class="text-[#c4a3d4]">Games Owned</span>
+              <span id="stat-game-count" class="text-[#f3e6f7]">--</span>
             </div>
-
-            <!-- Inline SVG Badges (Zero Unicode Emojis) -->
-            <div class="mt-4">
-              <div class="mb-2 font-pixel text-[9px] text-[#a875c4]">:: FEATURED BADGES ::</div>
-              <div class="flex flex-wrap gap-2">
-                <!-- Paw SVG -->
-                <span class="flex h-10 w-10 items-center justify-center rounded border border-[#a875c4] bg-[#180e22]" title="Paw Badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#e8a4c9">
-                    <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/>
-                    <circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/>
-                    <circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/>
-                  </svg>
-                </span>
-                <!-- Pride Flag SVG -->
-                <span class="flex h-10 w-10 items-center justify-center rounded border border-[#a875c4] bg-[#180e22]" title="Pride Flag">
-                  <svg width="24" height="18" viewBox="0 0 24 18">
-                    <rect y="0" width="24" height="3" fill="#d97892"/>
-                    <rect y="3" width="24" height="3" fill="#dca476"/>
-                    <rect y="6" width="24" height="3" fill="#dfd083"/>
-                    <rect y="9" width="24" height="3" fill="#7ec4a2"/>
-                    <rect y="12" width="24" height="3" fill="#78a9d9"/>
-                    <rect y="15" width="24" height="3" fill="#a984d9"/>
-                  </svg>
-                </span>
-                <!-- MLM Flag SVG -->
-                <span class="flex h-10 w-10 items-center justify-center rounded border border-[#a875c4] bg-[#180e22]" title="MLM Pride">
-                  <svg width="24" height="18" viewBox="0 0 24 18">
-                    <rect y="0" width="24" height="3" fill="#0d6e58"/>
-                    <rect y="3" width="24" height="3" fill="#229e83"/>
-                    <rect y="6" width="24" height="3" fill="#7cc4a5"/>
-                    <rect y="9" width="24" height="3" fill="#e6dfec"/>
-                    <rect y="12" width="24" height="3" fill="#6894c4"/>
-                    <rect y="15" width="24" height="3" fill="#341b61"/>
-                  </svg>
-                </span>
-                <!-- Bone SVG -->
-                <span class="flex h-10 w-10 items-center justify-center rounded border border-[#a875c4] bg-[#180e22]" title="Good Boy Bone">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#c4a3d4" stroke="#5e3875" stroke-width="1.5">
-                    <path d="M17.5 7.5a2.5 2.5 0 0 1 1 4.8 2.5 2.5 0 0 1-3.3 3.2L8.8 15.5A2.5 2.5 0 0 1 5.5 12.3a2.5 2.5 0 0 1 1-4.8 2.5 2.5 0 0 1 3.3-1l4.4 0a2.5 2.5 0 0 1 3.3 1z" transform="rotate(-35 12 12)"/>
-                  </svg>
-                </span>
-                <!-- Heart SVG -->
-                <span class="flex h-10 w-10 items-center justify-center rounded border border-[#a875c4] bg-[#180e22]" title="Heart">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#e8a4c9" stroke="#5e3875" stroke-width="1.5">
-                    <path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/>
-                  </svg>
-                </span>
-              </div>
+            <div class="flex justify-between border-b border-dashed border-[#5e3875] pb-1">
+              <span class="text-[#c4a3d4]">Total Hours</span>
+              <span id="stat-total-hours" class="text-[#e8a4c9]">--</span>
             </div>
-          </div>
-        </section>
-
-        <!-- Hardcoded Real Steam Group Card: larpingfurries -->
-        <section class="y2k-box overflow-hidden">
-          <div class="y2k-header flex items-center justify-between">
-            <h2 class="font-pixel text-xs tracking-wide">Steam Group</h2>
-            <span class="font-retro text-base text-[#c4a3d4]">primary</span>
-          </div>
-          <div class="sock-stripe"></div>
-          <div class="p-3.5">
-            <div class="lace-box p-3">
-              <div class="flex items-center gap-3">
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-[#a875c4] bg-[#2e1a40]">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#e8a4c9">
-                    <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/>
-                    <circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/>
-                    <circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/>
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="truncate font-pixel text-xs font-bold text-[#f0d8f7]">larpingfurries</div>
-                  <div class="font-retro text-sm text-[#c4a3d4]">steamcommunity.com/groups/furrylarp</div>
-                </div>
-              </div>
-
-              <p class="mt-2.5 rounded border border-dashed border-[#5e3875] bg-[#140b1c] px-2.5 py-1.5 font-retro text-base text-[#e8a4c9]">
-                "furry larp like emo larp omg..."
-              </p>
-
-              <div class="mt-3 grid grid-cols-3 gap-1.5 text-center">
-                <div class="rounded border border-[#5e3875] bg-[#241533] py-1">
-                  <div class="font-pixel text-xs text-[#e8a4c9]">1,027</div>
-                  <div class="font-retro text-xs text-[#c4a3d4]">Members</div>
-                </div>
-                <div class="rounded border border-[#3d5a7a] bg-[#162233] py-1">
-                  <div class="font-pixel text-xs text-[#8dbbe8]">506</div>
-                  <div class="font-retro text-xs text-[#a3c2e0]">In-Game</div>
-                </div>
-                <div class="rounded border border-[#3b6e55] bg-[#15291f] py-1">
-                  <div class="font-pixel text-xs text-[#7ad9a8]">1,006</div>
-                  <div class="font-retro text-xs text-[#9ed9bb]">Online</div>
-                </div>
-              </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <img src="Screenshot 2026-12-19 050138.png" alt="badge 1" class="h-10 w-10 rounded border border-[#5e3875] bg-[#180e22] object-contain p-1" />
+              <img src="Screenshot 2026-12-19 050143.png" alt="badge 2" class="h-10 w-10 rounded border border-[#5e3875] bg-[#180e22] object-contain p-1" />
+              <img src="Screenshot 2026-12-19 050159.png" alt="badge 3" class="h-10 w-10 rounded border border-[#5e3875] bg-[#180e22] object-contain p-1" />
             </div>
-          </div>
-        </section>
-
-        <!-- Cute Little Kaomoji / Status Note -->
-        <section class="y2k-box overflow-hidden">
-          <div class="y2k-header">
-            <h2 class="font-pixel text-xs tracking-wide">tonight's mood</h2>
-          </div>
-          <div class="lace-ruffle"></div>
-          <div class="p-4 text-center">
-            <div class="font-retro text-3xl text-[#e8a4c9]">( &gt;w&lt; )</div>
-            <div class="mt-1 text-xs font-bold text-[#c4a3d4]">
-              cozy in thigh-highs &amp; playing tf2 nya~
-            </div>
-            <div class="pride-femboy mt-3 rounded-sm"></div>
-            <div class="pride-rainbow mt-1 rounded-sm"></div>
-          </div>
-        </section>
-
-        <!-- Custom Avatar & Steam64 Sync Panel -->
-        <section class="y2k-box overflow-hidden">
-          <div class="y2k-header flex items-center justify-between">
-            <h2 class="font-pixel text-xs tracking-wide">Custom Avatar</h2>
-            <span class="font-retro text-base text-[#c4a3d4]">local</span>
-          </div>
-          <div class="lace-ruffle"></div>
-          <div class="space-y-3 p-3.5 text-xs">
-            <div class="lace-box p-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-pixel text-[9px] text-[#a875c4]">STEAM64 ID</span>
-                <span id="steam64-display" class="font-retro text-base text-[#f3e6f7]">76561198658992458</span>
-              </div>
-              <div class="mt-2 flex gap-1.5">
-                <input
-                  id="steam64-input"
-                  type="text"
-                  value="76561198658992458"
-                  maxlength="24"
-                  aria-label="Steam64 ID"
-                  class="flex-1 rounded border border-[#5e3875] bg-[#140b1c] px-2 py-1 font-retro text-base text-[#f3e6f7] focus:border-[#e8a4c9] focus:outline-none"
-                />
-                <button type="button" onclick="saveSteam64()" class="y2k-btn px-2 py-1 font-pixel text-[9px]">
-                  save
-                </button>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5">
-              <label class="y2k-btn flex-1 cursor-pointer px-2.5 py-1.5 text-center font-pixel text-[9px]">
-                upload gif/png
-                <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarFile(event)" />
-              </label>
-              <button type="button" onclick="toggleModal('avatar-modal', true)" class="y2k-btn px-2.5 py-1.5 font-pixel text-[9px]">
-                url
-              </button>
-              <button type="button" onclick="resetAvatar()" class="y2k-btn px-2.5 py-1.5 font-pixel text-[9px]">
-                reset
-              </button>
-            </div>
-
-            <p class="font-retro text-sm leading-snug text-[#c4a3d4]">
-              Browser Steam login cannot pull your avatar directly due to CORS and Steam API keys. Upload a GIF/image here, or use a tiny Cloudflare Worker / server proxy with <span class="text-[#e8a4c9]">ISteamUser/GetPlayerSummaries</span> on your hosted site.
-            </p>
           </div>
         </section>
       </aside>
     </main>
-
-    <!-- Footer -->
-    <footer class="mt-6 text-center font-retro text-base text-[#9c78b0]">
-      paw enjoyer :3 &bull; handmade dark plum y2k femboy furry steam profile &bull; uwu ^w^
-    </footer>
   </div>
 
-  <!-- ======================================================= -->
-  <!-- MODAL: Pin GIF URL                                      -->
-  <!-- ======================================================= -->
-  <div id="gif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#09040e]/75 p-4 backdrop-blur-[2px]">
+  <!-- Avatar / Worker Modal -->
+  <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
-        <span class="font-pixel text-xs">pin a gif :3</span>
-        <button type="button" onclick="toggleModal('gif-modal', false)" class="font-pixel text-xs text-[#e8a4c9] hover:text-white">X</button>
+        <span class="font-pixel text-xs">Worker &amp; Avatar Settings</span>
+        <button type="button" onclick="toggleModal('avatar-modal', false)" class="font-pixel text-xs">X</button>
       </div>
-      <div class="p-4">
-        <p class="font-retro text-base text-[#c4a3d4]">
-          paste a direct .gif / .png URL (Tenor, Giphy, Catbox, etc.) and it'll stay taped on ur wall!
-        </p>
-        <div class="mt-3 space-y-2.5">
-          <input id="gif-url-input" type="url" placeholder="https://example.com/cute.gif"
-                 class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394] focus:border-[#e8a4c9] focus:outline-none" />
-          <input id="gif-label-input" type="text" placeholder="label (optional, e.g. kitty dance)" maxlength="22"
-                 class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394] focus:border-[#e8a4c9] focus:outline-none" />
-        </div>
-        <div class="mt-4 flex justify-end gap-2">
-          <button type="button" onclick="toggleModal('gif-modal', false)" class="y2k-btn px-3 py-1 font-pixel text-[9px]">cancel</button>
-          <button type="button" onclick="addGif()" class="y2k-btn px-4 py-1 font-pixel text-[9px]">save gif</button>
+      <div class="space-y-3 p-4 text-xs">
+        <label class="block font-bold text-[#c4a3d4]">Worker URL</label>
+        <input id="cfg-worker-url" type="text" class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-[#f3e6f7]" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="saveWorkerConfig()" class="y2k-btn px-3 py-1 font-pixel text-[10px]">save &amp; sync</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ======================================================= -->
-  <!-- MODAL: Custom Avatar URL & Steam64 Guide                -->
-  <!-- ======================================================= -->
-  <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#09040e]/75 p-4 backdrop-blur-[2px]">
+  <!-- GIF Modal -->
+  <div id="gif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
-        <span class="font-pixel text-xs">custom avatar &amp; steam64 :3</span>
-        <button type="button" onclick="toggleModal('avatar-modal', false)" class="font-pixel text-xs text-[#e8a4c9] hover:text-white">X</button>
+        <span class="font-pixel text-xs">Pin GIF / Stamp</span>
+        <button type="button" onclick="toggleModal('gif-modal', false)" class="font-pixel text-xs">X</button>
       </div>
-      <div class="space-y-3 p-4">
-        <p class="font-retro text-base text-[#c4a3d4]">
-          paste any direct image or GIF URL to update your cat-eared avatar (saved in localStorage):
-        </p>
-        <input id="avatar-url-input" type="url" placeholder="https://example.com/avatar.gif"
-               class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394] focus:border-[#e8a4c9] focus:outline-none" />
-        <div class="lace-box p-2.5 font-retro text-sm leading-snug text-[#d9c1e6]">
-          <div class="font-pixel text-[9px] text-[#e8a4c9]">WHY NO DIRECT STEAM FETCH?</div>
-          Steam's Web API requires a private key and blocks direct browser requests (CORS). Once your domain is live, point a small server or Cloudflare Worker at <span class="text-[#e8a4c9]">GetPlayerSummaries</span> using <span id="modal-steam64-code" class="text-[#f3e6f7]">76561198658992458</span>.
-        </div>
-        <div class="flex flex-wrap justify-between gap-2">
-          <button type="button" onclick="resetAvatar(); toggleModal('avatar-modal', false);" class="y2k-btn px-3 py-1 font-pixel text-[9px]">reset default</button>
-          <div class="flex gap-2">
-            <button type="button" onclick="toggleModal('avatar-modal', false)" class="y2k-btn px-3 py-1 font-pixel text-[9px]">cancel</button>
-            <button type="button" onclick="saveAvatarUrl()" class="y2k-btn px-4 py-1 font-pixel text-[9px]">apply avatar</button>
-          </div>
+      <div class="space-y-3 p-4 text-xs">
+        <input id="gif-url-input" type="text" placeholder="https://...gif or local filename"
+          class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-[#f3e6f7]" />
+        <input id="gif-caption-input" type="text" placeholder="caption :3"
+          class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-[#f3e6f7]" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="addGifPin()" class="y2k-btn px-3 py-1 font-pixel text-[10px]">pin</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ======================================================= -->
-  <!-- JAVASCRIPT: Paw Trail, Avatar, GIF Wall, Persistent Log -->
-  <!-- ======================================================= -->
   <script>
-    // ---------- Toast ----------
+    const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
+    let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
+    let pawTrailEnabled = true;
+    let allGamesCache = [];
+
+    const PERSONA_LABELS = {
+      0: "Offline", 1: "Online", 2: "Busy", 3: "Away",
+      4: "Snooze", 5: "Looking to Trade", 6: "Looking to Play"
+    };
+
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      t.classList.remove('hidden');
-      t.classList.add('flex');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        t.classList.add('hidden');
-        t.classList.remove('flex');
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
       }, 2200);
     }
 
-    // ---------- Modal Helper ----------
     function toggleModal(id, open) {
       const el = document.getElementById(id);
-      el.classList.toggle('hidden', !open);
-      el.classList.toggle('flex', open);
-    }
-
-    // ---------- Custom Avatar & Steam64 (localStorage) ----------
-    const DEFAULT_AVATAR = 'https://placehold.co/184x184/2a183b/e8a4c9?text=paw+:3';
-    const DEFAULT_STEAM64 = '76561198658992458';
-
-    function applyAvatar(src) {
-      const img = document.getElementById('profile-avatar-img');
-      if (img) img.src = src || DEFAULT_AVATAR;
-    }
-
-    function loadAvatarAndSteam64() {
-      try {
-        const savedAvatar = localStorage.getItem('paw_y2k_avatar');
-        if (savedAvatar) applyAvatar(savedAvatar);
-
-        const savedSteam64 = localStorage.getItem('paw_y2k_steam64') || DEFAULT_STEAM64;
-        document.getElementById('steam64-input').value = savedSteam64;
-        document.getElementById('steam64-display').textContent = savedSteam64;
-        document.getElementById('modal-steam64-code').textContent = savedSteam64;
-      } catch {
-        applyAvatar(DEFAULT_AVATAR);
+      if (!el) return;
+      if (id === "avatar-modal" && open) {
+        document.getElementById("cfg-worker-url").value = WORKER_URL;
       }
+      el.classList.toggle("hidden", !open);
+      el.classList.toggle("flex", open);
     }
 
-    function handleAvatarFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (file.size > 2 * 1024 * 1024) {
-        showToast('keep avatar under 2MB for localStorage!');
-        return;
+    function saveWorkerConfig() {
+      const val = document.getElementById("cfg-worker-url").value.trim();
+      if (val) {
+        WORKER_URL = val;
+        localStorage.setItem("paw_worker_url", WORKER_URL);
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || '');
-        if (!dataUrl) return;
-        try {
-          localStorage.setItem('paw_y2k_avatar', dataUrl);
-          applyAvatar(dataUrl);
-          showToast('uploaded custom avatar :3');
-        } catch {
-          showToast('image too big to save locally');
-        }
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
+      toggleModal("avatar-modal", false);
+      showToast("worker saved!");
+      syncSteam();
     }
-
-    function saveAvatarUrl() {
-      const input = document.getElementById('avatar-url-input');
-      const url = input.value.trim();
-      if (!url) {
-        showToast('paste an image or gif url first!');
-        return;
-      }
-      try {
-        localStorage.setItem('paw_y2k_avatar', url);
-      } catch {}
-      applyAvatar(url);
-      input.value = '';
-      toggleModal('avatar-modal', false);
-      showToast('avatar updated :3');
-    }
-
-    function resetAvatar() {
-      try {
-        localStorage.removeItem('paw_y2k_avatar');
-      } catch {}
-      applyAvatar(DEFAULT_AVATAR);
-      showToast('reset to default avatar');
-    }
-
-    function saveSteam64() {
-      const val = document.getElementById('steam64-input').value.trim() || DEFAULT_STEAM64;
-      try {
-        localStorage.setItem('paw_y2k_steam64', val);
-      } catch {}
-      document.getElementById('steam64-display').textContent = val;
-      document.getElementById('modal-steam64-code').textContent = val;
-      showToast('saved Steam64 ID');
-    }
-
-    // ---------- Inline SVG Paw Trail ----------
-    let pawTrailOn = true;
-    let lastPaw = 0;
 
     function togglePawTrail() {
-      pawTrailOn = !pawTrailOn;
-      document.getElementById('paw-toggle-btn').textContent = 'paw trail: ' + (pawTrailOn ? 'ON' : 'OFF');
-      showToast(pawTrailOn ? 'paw trail on :3' : 'paw trail off');
+      pawTrailEnabled = !pawTrailEnabled;
+      document.getElementById("paw-toggle-btn").textContent = `paw trail: ${pawTrailEnabled ? "ON" : "OFF"}`;
     }
 
-    document.addEventListener('pointermove', (e) => {
-      if (!pawTrailOn) return;
-      const now = Date.now();
-      if (now - lastPaw < 105) return;
-      lastPaw = now;
-
-      const wrap = document.createElement('div');
-      wrap.className = 'paw-trail';
-      const rot = (Math.random() * 40 - 20).toFixed(0) + 'deg';
-      wrap.style.setProperty('--rot', rot);
-      wrap.style.left = e.clientX + 'px';
-      wrap.style.top = e.clientY + 'px';
-      const colors = ['#a875c4', '#e8a4c9', '#8e62a8', '#d48cb5'];
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      wrap.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="${color}"><ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/></svg>`;
-      document.body.appendChild(wrap);
-      setTimeout(() => wrap.remove(), 900);
+    window.addEventListener("pointermove", (e) => {
+      if (!pawTrailEnabled || Math.random() > 0.35) return;
+      const d = document.createElement("div");
+      d.className = "paw-trail";
+      d.style.left = e.clientX + "px";
+      d.style.top = e.clientY + "px";
+      d.style.setProperty("--rot", `${(Math.random() * 40 - 20).toFixed(0)}deg`);
+      d.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="#e8a4c9"><ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/></svg>`;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 900);
     });
 
-    // ---------- GIF / Stamp Wall (localStorage) ----------
-    const DEFAULT_GIFS = [
-      { url: 'https://placehold.co/240x180/2a183b/e8a4c9?text=pin+ur+gif+:3', label: 'swap me!' },
-      { url: 'https://placehold.co/240x180/20122e/c4a3d4?text=good+boy', label: 'uwu' },
-      { url: 'https://placehold.co/240x180/311b40/e8a4c9?text=paws+4+ever', label: 'pawz' },
-      { url: 'https://placehold.co/240x180/1d1833/9cc2e6?text=boykisser', label: '>w<' }
-    ];
-
-    function getGifs() {
-      try {
-        const s = localStorage.getItem('paw_y2k_gifs');
-        return s ? JSON.parse(s) : DEFAULT_GIFS;
-      } catch {
-        return DEFAULT_GIFS;
-      }
+    // GIF wall
+    function loadGifs() {
+      const saved = JSON.parse(localStorage.getItem("paw_gifs") || "null") || [
+        { url: "team fortress 2.jpg", caption: "tf2 :3" },
+        { url: "Terraria.png", caption: "terraria" },
+        { url: "cs2.png", caption: "cs2" },
+        { url: "lfd2.png", caption: "l4d2" }
+      ];
+      const grid = document.getElementById("gif-grid");
+      grid.innerHTML = saved.map((g, i) => `
+        <div class="polaroid" style="transform: rotate(${((i % 3) - 1) * 1.5}deg)">
+          <img src="${g.url}" alt="${g.caption}" class="h-20 w-full rounded-sm object-cover" onerror="this.src='https://placehold.co/160x100/2a183b/e8a4c9?text=paw'" />
+          <div class="mt-1 truncate text-center font-retro text-sm text-[#e8a4c9]">${g.caption}</div>
+        </div>
+      `).join("");
     }
 
-    function renderGifs() {
-      const grid = document.getElementById('gif-grid');
-      const gifs = getGifs();
-      grid.innerHTML = '';
-      const tilts = ['-2deg', '1.8deg', '-1.4deg', '2.2deg'];
-      gifs.forEach((g, idx) => {
-        const card = document.createElement('div');
-        card.className = 'polaroid';
-        card.style.transform = `rotate(${tilts[idx % tilts.length]})`;
-        card.innerHTML = `
-          <img src="${g.url}" alt="${escapeHtml(g.label || 'gif')}"
-               class="h-24 w-full border border-[#5e3875] object-cover"
-               onerror="this.src='https://placehold.co/240x180/2a183b/e8a4c9?text=bad+url'" />
-          <div class="mt-1 flex items-center justify-between px-0.5 font-retro text-sm text-[#e8dbf0]">
-            <span class="truncate">${escapeHtml(g.label || 'stamp')}</span>
-            <button type="button" onclick="removeGif(${idx})" class="text-[#e8a4c9] hover:text-white" title="remove">x</button>
+    function addGifPin() {
+      const url = document.getElementById("gif-url-input").value.trim();
+      const caption = document.getElementById("gif-caption-input").value.trim() || "pinned :3";
+      if (!url) return;
+      const saved = JSON.parse(localStorage.getItem("paw_gifs") || "[]");
+      saved.push({ url, caption });
+      localStorage.setItem("paw_gifs", JSON.stringify(saved));
+      document.getElementById("gif-url-input").value = "";
+      document.getElementById("gif-caption-input").value = "";
+      toggleModal("gif-modal", false);
+      loadGifs();
+      showToast("pinned!");
+    }
+
+    // Guestbook
+    function loadComments() {
+      const comments = JSON.parse(localStorage.getItem("paw_comments") || "[]");
+      document.getElementById("log-count").textContent = comments.length;
+      document.getElementById("comment-list").innerHTML = comments.map(c => `
+        <div class="rounded border border-[#5e3875] bg-[#180e22] p-2.5 text-xs">
+          <div class="flex justify-between font-bold text-[#e8a4c9]">
+            <span>${c.author}</span>
+            <span class="font-retro text-sm text-[#9c78b0]">${c.time}</span>
           </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function addGif() {
-      const url = document.getElementById('gif-url-input').value.trim();
-      const label = document.getElementById('gif-label-input').value.trim();
-      if (!url) {
-        showToast('paste a gif url first!');
-        return;
-      }
-      const gifs = getGifs();
-      gifs.unshift({ url, label: label || 'new gif' });
-      localStorage.setItem('paw_y2k_gifs', JSON.stringify(gifs));
-      document.getElementById('gif-url-input').value = '';
-      document.getElementById('gif-label-input').value = '';
-      toggleModal('gif-modal', false);
-      renderGifs();
-      showToast('pinned gif to wall :3');
-    }
-
-    function removeGif(i) {
-      const gifs = getGifs();
-      gifs.splice(i, 1);
-      localStorage.setItem('paw_y2k_gifs', JSON.stringify(gifs));
-      renderGifs();
-      showToast('removed gif');
-    }
-
-    // ---------- Persistent Guestbook & Comment Log ----------
-    const DEFAULT_COMMENTS = [
-      { author: 'yall just paws to me', text: 'pawsome?', time: 'Dec 17 @ 1:44am' },
-      { author: 'Moonview Highway', text: 'fun person to play against', time: 'Dec 16 @ 11:56pm' },
-      { author: 'burgur', text: 'burgur', time: 'Dec 16 @ 8:41pm' },
-      { author: 'Officer Diggler', text: 'smug', time: 'Dec 14 @ 9:45am' },
-      { author: 'paw enjoyer :3', text: '-rep jimmy ddint give me joi', time: 'Dec 14 @ 4:33am' },
-      { author: '( ｡ •`ᴖ´• ｡)', text: '+rep gay', time: 'Dec 14 @ 4:32am' }
-    ];
-
-    function getComments() {
-      try {
-        const s = localStorage.getItem('paw_y2k_comments');
-        return s ? JSON.parse(s) : DEFAULT_COMMENTS;
-      } catch {
-        return DEFAULT_COMMENTS;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function renderComments() {
-      const list = document.getElementById('comments-list');
-      const logViewer = document.getElementById('log-viewer');
-      const countEl = document.getElementById('log-count');
-      const comments = getComments();
-
-      countEl.textContent = comments.length;
-      list.innerHTML = '';
-
-      comments.forEach((c) => {
-        const row = document.createElement('div');
-        row.className = 'lace-box p-2.5';
-        row.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#e8a4c9]">${escapeHtml(c.author)}</span>
-            <span class="font-retro text-sm text-[#9c78b0]">${escapeHtml(c.time)}</span>
-          </div>
-          <p class="mt-0.5 text-xs font-semibold text-[#f3e6f7]">${escapeHtml(c.text)}</p>
-        `;
-        list.appendChild(row);
-      });
-
-      logViewer.textContent = comments
-        .map((c, i) => `[${String(comments.length - i).padStart(2, '0')}] ${c.time} | ${c.author}: "${c.text}"`)
-        .join('\n');
+          <div class="mt-1 text-[#f3e6f7]">${c.text}</div>
+        </div>
+      `).join("");
+      document.getElementById("comment-log-drawer").innerHTML = comments.length
+        ? comments.map(c => `<div>[${c.time}] ${c.author}: ${c.text}</div>`).join("")
+        : "no comments logged yet.";
     }
 
     function toggleLogDrawer() {
-      const drawer = document.getElementById('log-drawer');
-      drawer.classList.toggle('hidden');
+      document.getElementById("comment-log-drawer").classList.toggle("hidden");
     }
 
-    function exportLog(format) {
-      const comments = getComments();
-      let content = '';
-      let mime = 'text/plain';
-      if (format === 'json') {
-        content = JSON.stringify(comments, null, 2);
-        mime = 'application/json';
-      } else {
-        content = comments
-          .map((c, i) => `[${String(comments.length - i).padStart(2, '0')}] ${c.time} | ${c.author}: "${c.text}"`)
-          .join('\n');
-      }
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `paw-enjoyer-comments.${format}`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast(`exported .${format} log!`);
-    }
-
-    document.getElementById('comment-form').addEventListener('submit', (e) => {
+    document.getElementById("comment-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const authorEl = document.getElementById('comment-author');
-      const textEl = document.getElementById('comment-text');
-      const text = textEl.value.trim();
+      const author = (document.getElementById("comment-author").value || "anon :3").trim();
+      const text = document.getElementById("comment-text").value.trim();
       if (!text) return;
-      const author = authorEl.value.trim() || 'anon paw';
-
-      const now = new Date();
-      const timeStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) +
-        ' @ ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
-
-      const comments = getComments();
-      comments.unshift({ author, text, time: timeStr });
-      localStorage.setItem('paw_y2k_comments', JSON.stringify(comments));
-      authorEl.value = '';
-      textEl.value = '';
-      renderComments();
-      showToast('comment saved to log :3');
+      const comments = JSON.parse(localStorage.getItem("paw_comments") || "[]");
+      comments.unshift({ author, text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      localStorage.setItem("paw_comments", JSON.stringify(comments));
+      document.getElementById("comment-text").value = "";
+      loadComments();
+      showToast("posted!");
     });
 
-    // ---------- Init ----------
-    window.addEventListener('DOMContentLoaded', () => {
-      loadAvatarAndSteam64();
-      renderGifs();
-      renderComments();
+    // Steam Games Rendering
+    function renderGamesList() {
+      const q = (document.getElementById("game-search").value || "").trim().toLowerCase();
+      const sort = document.getElementById("game-sort").value;
+      const items = allGamesCache
+        .filter(g => (g.name || "").toLowerCase().includes(q))
+        .sort((a, b) => {
+          if (sort === "2weeks") return (b.playtime_2weeks || 0) - (a.playtime_2weeks || 0);
+          if (sort === "name") return (a.name || "").localeCompare(b.name || "");
+          return (b.playtime_forever || 0) - (a.playtime_forever || 0);
+        });
+
+      document.getElementById("all-games-list").innerHTML = items.map(g => {
+        const hrs = ((g.playtime_forever || 0) / 60).toFixed(1);
+        const w2 = g.playtime_2weeks ? ` • ${((g.playtime_2weeks) / 60).toFixed(1)}h/2w` : "";
+        const icon = g.img_icon_url
+          ? `https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/${g.img_icon_url}.jpg`
+          : "";
+        return `
+          <div class="flex items-center justify-between gap-3 rounded border border-[#5e3875] bg-[#180e22] px-3 py-1.5 text-xs">
+            <div class="flex min-w-0 items-center gap-2">
+              ${icon ? `<img src="${icon}" alt="" class="h-5 w-5 shrink-0 rounded-sm" />` : ""}
+              <span class="truncate font-bold text-[#f3e6f7]">${g.name || "App " + g.appid}</span>
+            </div>
+            <div class="flex shrink-0 items-center gap-2.5 font-retro text-sm text-[#c4a3d4]">
+              <span>${hrs}h${w2}</span>
+              <button type="button" data-appid="${g.appid}" class="y2k-btn steam-ach-btn px-2 py-0.5 font-pixel text-[9px]">ach</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".steam-ach-btn");
+      if (!btn) return;
+      const appid = btn.dataset.appid;
+      btn.textContent = "...";
+      try {
+        const r = await fetch(`${WORKER_URL}?appid=${encodeURIComponent(appid)}`);
+        const d = await r.json();
+        btn.textContent = d.total > 0 ? `${d.unlocked}/${d.total}` : "n/a";
+      } catch {
+        btn.textContent = "err";
+      }
     });
+
+    async function syncSteam() {
+      try {
+        const res = await fetch(`${WORKER_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const p = data.player;
+        if (p) {
+          if (p.avatarfull) document.getElementById("profile-avatar-img").src = p.avatarfull;
+          if (p.personaname) document.getElementById("steam-persona-name").textContent = p.personaname;
+          const label = PERSONA_LABELS[p.personastate] ?? "Online";
+          document.getElementById("steam-status-text").textContent = `Currently ${label}`;
+          document.getElementById("steam-game-text").textContent = p.gameextrainfo
+            ? `playing ${p.gameextrainfo} ^w^`
+            : "not in-game";
+          const online = p.personastate > 0;
+          document.getElementById("steam-status-dot").style.background = online ? "#5ce69f" : "#9c78b0";
+        }
+
+        const recent = Array.isArray(data.recentGames) ? data.recentGames : [];
+        const mins2w = recent.reduce((s, g) => s + (g.playtime_2weeks || 0), 0);
+        document.getElementById("recent-activity-hours").textContent = `${(mins2w / 60).toFixed(1)} hours past 2 weeks`;
+        document.getElementById("recent-activity-list").innerHTML = recent.slice(0, 6).map(g => `
+          <div class="flex items-center justify-between py-2 text-xs">
+            <span class="font-bold text-[#f3e6f7]">${g.name}</span>
+            <span class="font-retro text-base text-[#c4a3d4]">${((g.playtime_forever || 0) / 60).toFixed(1)} hrs</span>
+          </div>
+        `).join("");
+
+        const tf2 = recent.find(g => g.appid === 440);
+        if (tf2) {
+          document.getElementById("showcase-hours").textContent = Math.round((tf2.playtime_forever || 0) / 60);
+        }
+
+        if (data.tf2Achievements && data.tf2Achievements.total > 0) {
+          const { unlocked, total } = data.tf2Achievements;
+          const pct = Math.round((unlocked / total) * 100);
+          document.getElementById("showcase-ach").textContent = `${unlocked} / ${total}`;
+          document.getElementById("showcase-ach-pct").textContent = `${pct}%`;
+          document.getElementById("showcase-ach-bar").style.width = `${pct}%`;
+        }
+
+        allGamesCache = Array.isArray(data.games) ? data.games : recent;
+        const totalMins = allGamesCache.reduce((s, g) => s + (g.playtime_forever || 0), 0);
+        const count = data.gameCount ?? allGamesCache.length;
+        document.getElementById("library-summary").textContent = `${count} games • ${(totalMins / 60).toFixed(1)}h`;
+        document.getElementById("stat-game-count").textContent = count;
+        document.getElementById("stat-total-hours").textContent = `${(totalMins / 60).toFixed(1)}h`;
+        renderGamesList();
+      } catch (err) {
+        console.warn("Steam sync error:", err);
+        document.getElementById("steam-game-text").textContent = "offline / sync error";
+      }
+    }
+
+    document.getElementById("game-search").addEventListener("input", renderGamesList);
+    document.getElementById("game-sort").addEventListener("change", renderGamesList);
+
+    loadGifs();
+    loadComments();
+    syncSteam();
+    setInterval(syncSteam, 60000);
   </script>
 </body>
 </html>
