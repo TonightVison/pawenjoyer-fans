@@ -36,9 +36,7 @@
       --border-dark: #5e3875;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       font-family: 'Nunito', Verdana, Tahoma, sans-serif;
@@ -62,10 +60,8 @@
       pointer-events: none;
       background: repeating-linear-gradient(
         180deg,
-        #3a214f 0px,
-        #3a214f 16px,
-        #1a0f24 16px,
-        #1a0f24 32px
+        #3a214f 0px, #3a214f 16px,
+        #1a0f24 16px, #1a0f24 32px
       );
       opacity: 0.9;
     }
@@ -106,10 +102,8 @@
       height: 6px;
       background: repeating-linear-gradient(
         90deg,
-        #5e3875 0px,
-        #5e3875 16px,
-        #2b193a 16px,
-        #2b193a 32px
+        #5e3875 0px, #5e3875 16px,
+        #2b193a 16px, #2b193a 32px
       );
       border-top: 1px solid rgba(232, 164, 201, 0.25);
       border-bottom: 1px solid rgba(168, 117, 196, 0.35);
@@ -270,7 +264,6 @@
       border: 2px solid #160c1f;
       border-radius: 6px;
     }
-    ::-webkit-scrollbar-thumb:hover { background: #8d5cb0; }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-12">
@@ -303,11 +296,9 @@
             <span>pls sign the guestbook below!! &gt;w&lt;</span>
           </div>
         </div>
-        <div class="flex shrink-0 items-center gap-2">
-          <button id="paw-toggle-btn" type="button" onclick="togglePawTrail()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
-            paw trail: ON
-          </button>
-        </div>
+        <button id="paw-toggle-btn" type="button" onclick="togglePawTrail()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
+          paw trail: ON
+        </button>
       </div>
       <div class="pride-femboy"></div>
     </div>
@@ -368,18 +359,15 @@
                   he / they / paw
                 </span>
               </div>
-
               <p class="mt-1 text-sm font-bold text-[#c4a3d4]">
                 19 &bull; Same Rig, Different Account &bull; uwu
               </p>
-
               <div class="mt-1.5 flex items-center justify-center gap-2 text-xs font-bold text-[#7ad9a8] sm:justify-start">
                 <span id="steam-status-dot" class="inline-block h-2.5 w-2.5 rounded-full border border-[#2a6e4a] bg-[#5ce69f]"></span>
                 <span id="steam-status-text">Currently Online</span>
                 <span class="text-[#78538f]">|</span>
                 <span id="steam-game-text" class="font-retro text-base text-[#b897c9]">syncing steam...</span>
               </div>
-
               <div class="mt-3 flex flex-wrap justify-center gap-1.5 sm:justify-start">
                 <span class="blinkie blinkie-mlm">MLM / gay pride</span>
                 <span class="blinkie blinkie-femboy">certified femboy</span>
@@ -407,7 +395,7 @@
             </div>
             <div class="font-retro text-sm text-[#9c78b0]">steam_id: pawjobsenjoyerxD</div>
             <button type="button" onclick="toggleModal('avatar-modal', true)" class="y2k-btn mt-1 px-2.5 py-1 font-pixel text-[9px]">
-              edit avatar / steam64
+              edit avatar / worker
             </button>
           </div>
         </div>
@@ -415,16 +403,15 @@
       <div class="sock-stripe"></div>
     </header>
 
-    <!-- Main Two-Column Layout -->
-    <main class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Balanced Two-Column Layout -->
+    <main class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
 
-      <!-- Left Column -->
+      <!-- Left Column (8 cols) -->
       <div class="flex flex-col gap-6 lg:col-span-8">
-
-        <!-- 1. Custom Bio -->
+        <!-- Bio & Specs -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between">
-            <h2 class="flex items-center gap-2 font-pixel text-xs tracking-wide">hiii</h2>
+            <h2 class="font-pixel text-xs tracking-wide">hiii</h2>
             <span class="font-retro text-base text-[#c4a3d4]">custom info box :3</span>
           </div>
           <div class="lace-ruffle"></div>
@@ -454,7 +441,7 @@
           </div>
         </section>
 
-        <!-- 2. Favorite Game Showcase -->
+        <!-- Favorite Game Showcase -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between">
             <h2 class="font-pixel text-xs tracking-wide">Favorite Game Showcase</h2>
@@ -516,54 +503,7 @@
           </div>
         </section>
 
-        <!-- 3. Recent Activity -->
-        <section class="y2k-box overflow-hidden">
-          <div class="y2k-header flex items-center justify-between">
-            <h2 class="font-pixel text-xs tracking-wide">Recent Activity</h2>
-            <span id="recent-activity-hours" class="font-retro text-base text-[#c4a3d4]">syncing...</span>
-          </div>
-          <div id="recent-activity-list" class="divide-y divide-dashed divide-[#5e3875] p-3"></div>
-        </section>
-
-        <!-- 4. All Steam Games (Paw Arrow Carousel, Keeps 0-Min Games) -->
-        <section class="y2k-box overflow-hidden">
-          <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
-            <h2 class="font-pixel text-xs tracking-wide">All Steam Games</h2>
-            <div class="flex items-center gap-2">
-              <span id="library-summary" class="font-retro text-base text-[#c4a3d4]">syncing...</span>
-              <div class="flex items-center gap-1">
-                <button id="paw-prev-btn" type="button" aria-label="Previous games" class="y2k-btn inline-flex items-center gap-1 px-2 py-0.5 font-pixel text-[9px]">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#e8a4c9" style="transform: rotate(-90deg);">
-                    <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/>
-                  </svg>
-                  &lt;
-                </button>
-                <span id="paw-page-label" class="px-1 font-retro text-sm text-[#f3e6f7]">1 / 1</span>
-                <button id="paw-next-btn" type="button" aria-label="Next games" class="y2k-btn inline-flex items-center gap-1 px-2 py-0.5 font-pixel text-[9px]">
-                  &gt;
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#e8a4c9" style="transform: rotate(90deg);">
-                    <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <div class="mb-3 flex flex-col gap-2 sm:flex-row">
-              <input id="game-search" type="text" placeholder="search games (0h included)..."
-                class="flex-1 rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394]" />
-              <select id="game-sort"
-                class="rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7]">
-                <option value="forever">most hours (all-time)</option>
-                <option value="2weeks">most hours (2 weeks)</option>
-                <option value="name">name (a-z)</option>
-              </select>
-            </div>
-            <div id="all-games-list" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
-          </div>
-        </section>
-
-        <!-- 5. GIF & Stamp Wall -->
+        <!-- GIF Wall -->
         <section id="gif-wall" class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">GIF &amp; Stamp Wall :3</h2>
@@ -573,14 +513,11 @@
           </div>
           <div class="sock-stripe"></div>
           <div class="p-4">
-            <p class="mb-3 font-retro text-base text-[#c4a3d4]">
-              paste any direct gif/image link to tape it onto ur wall (saved in ur browser) &gt;w&lt;
-            </p>
             <div id="gif-grid" class="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4"></div>
           </div>
         </section>
 
-        <!-- 6. Guestbook -->
+        <!-- Merged Guestbook (Site + Steam) -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">Guestbook &amp; Comments</h2>
@@ -597,15 +534,15 @@
                 class="flex-1 rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-xs font-bold text-[#f3e6f7] placeholder-[#826394]" />
               <button type="submit" class="y2k-btn px-3 py-1.5 font-pixel text-[10px]">post</button>
             </form>
-            <div id="comment-list" class="space-y-2"></div>
-            <div id="comment-log-drawer" class="lace-box mt-3 hidden p-3 font-retro text-base text-[#c4a3d4]"></div>
+            <div id="comment-list" class="max-h-80 space-y-2 overflow-y-auto pr-1"></div>
+            <div id="comment-log-drawer" class="lace-box mt-3 hidden max-h-48 overflow-y-auto p-3 font-retro text-base text-[#c4a3d4]"></div>
           </div>
         </section>
-
       </div>
 
-      <!-- Right Column -->
+      <!-- Right Column (4 cols) -->
       <aside class="flex flex-col gap-6 lg:col-span-4">
+        <!-- Profile Stats -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header"><h2 class="font-pixel text-xs tracking-wide">Profile Stats</h2></div>
           <div class="space-y-2 p-4 text-xs font-bold">
@@ -624,15 +561,60 @@
             </div>
           </div>
         </section>
+
+        <!-- Recent Activity -->
+        <section class="y2k-box overflow-hidden">
+          <div class="y2k-header flex items-center justify-between gap-2">
+            <h2 class="font-pixel text-xs tracking-wide">Recent Activity</h2>
+            <span id="recent-activity-hours" class="font-retro text-sm text-[#c4a3d4]">syncing...</span>
+          </div>
+          <div id="recent-activity-list" class="divide-y divide-dashed divide-[#5e3875] px-3 py-1"></div>
+        </section>
+
+        <!-- All Steam Games (Paw Arrow Carousel) -->
+        <section class="y2k-box overflow-hidden">
+          <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-pixel text-xs tracking-wide">All Steam Games</h2>
+            <div class="flex items-center gap-1">
+              <button id="paw-prev-btn" type="button" aria-label="Previous games" class="y2k-btn inline-flex items-center gap-0.5 px-1.5 py-0.5 font-pixel text-[9px]">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#e8a4c9" style="transform: rotate(-90deg);">
+                  <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/>
+                </svg>
+                &lt;
+              </button>
+              <span id="paw-page-label" class="px-1 font-retro text-sm text-[#f3e6f7]">1 / 1</span>
+              <button id="paw-next-btn" type="button" aria-label="Next games" class="y2k-btn inline-flex items-center gap-0.5 px-1.5 py-0.5 font-pixel text-[9px]">
+                &gt;
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#e8a4c9" style="transform: rotate(90deg);">
+                  <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="p-3">
+            <div class="mb-2 flex flex-col gap-2">
+              <div id="library-summary" class="font-retro text-sm text-[#c4a3d4]">syncing...</div>
+              <input id="game-search" type="text" placeholder="search (0h included)..."
+                class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2 py-1 text-xs font-bold text-[#f3e6f7] placeholder-[#826394]" />
+              <select id="game-sort"
+                class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2 py-1 text-xs font-bold text-[#f3e6f7]">
+                <option value="forever">most hours (all-time)</option>
+                <option value="2weeks">most hours (2 weeks)</option>
+                <option value="name">name (a-z)</option>
+              </select>
+            </div>
+            <div id="all-games-list" class="grid grid-cols-1 gap-2"></div>
+          </div>
+        </section>
       </aside>
     </main>
   </div>
 
-  <!-- Avatar / Worker Modal -->
+  <!-- Modals -->
   <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
-        <span class="font-pixel text-xs">Worker &amp; Avatar Settings</span>
+        <span class="font-pixel text-xs">Worker Settings</span>
         <button type="button" onclick="toggleModal('avatar-modal', false)" class="font-pixel text-xs">X</button>
       </div>
       <div class="space-y-3 p-4 text-xs">
@@ -645,7 +627,6 @@
     </div>
   </div>
 
-  <!-- GIF Modal -->
   <div id="gif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
@@ -666,9 +647,11 @@
 
   <script>
     const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
+    const SITE_COMMENTS_KEY = "paw_site_comments_v1";
     let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
     let pawTrailEnabled = true;
     let allGamesCache = [];
+    let latestSteamComments = [];
     let steamPage = 0;
     const GAMES_PER_PAGE = 4;
 
@@ -692,9 +675,7 @@
     function toggleModal(id, open) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (id === "avatar-modal" && open) {
-        document.getElementById("cfg-worker-url").value = WORKER_URL;
-      }
+      if (id === "avatar-modal" && open) document.getElementById("cfg-worker-url").value = WORKER_URL;
       el.classList.toggle("hidden", !open);
       el.classList.toggle("flex", open);
     }
@@ -734,8 +715,7 @@
         { url: "cs2.png", caption: "cs2" },
         { url: "lfd2.png", caption: "l4d2" }
       ];
-      const grid = document.getElementById("gif-grid");
-      grid.innerHTML = saved.map((g, i) => `
+      document.getElementById("gif-grid").innerHTML = saved.map((g, i) => `
         <div class="polaroid" style="transform: rotate(${((i % 3) - 1) * 1.5}deg)">
           <img src="${g.url}" alt="${g.caption}" class="h-20 w-full rounded-sm object-cover" onerror="this.src='https://placehold.co/160x100/2a183b/e8a4c9?text=paw'" />
           <div class="mt-1 truncate text-center font-retro text-sm text-[#e8a4c9]">${g.caption}</div>
@@ -757,20 +737,43 @@
       showToast("pinned!");
     }
 
-    function loadComments() {
-      const comments = JSON.parse(localStorage.getItem("paw_comments") || "[]");
-      document.getElementById("log-count").textContent = comments.length;
-      document.getElementById("comment-list").innerHTML = comments.map(c => `
-        <div class="rounded border border-[#5e3875] bg-[#180e22] p-2.5 text-xs">
-          <div class="flex justify-between font-bold text-[#e8a4c9]">
-            <span>${c.author}</span>
-            <span class="font-retro text-sm text-[#9c78b0]">${c.time}</span>
+    function getSiteComments() {
+      try { return JSON.parse(localStorage.getItem(SITE_COMMENTS_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveSiteComments(list) {
+      localStorage.setItem(SITE_COMMENTS_KEY, JSON.stringify(list));
+    }
+
+    function renderMergedComments() {
+      const siteComments = getSiteComments();
+      const seen = new Set();
+      const merged = [...siteComments, ...latestSteamComments].filter((c) => {
+        const key = c.id || `${c.source || "site"}-${c.author}-${c.text}-${c.time}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+      document.getElementById("log-count").textContent = merged.length;
+      document.getElementById("comment-list").innerHTML = merged.map((c) => {
+        const badge = c.source === "steam"
+          ? `<span class="rounded border border-[#78a9d9] bg-[#162436] px-1.5 py-0.5 font-pixel text-[8px] text-[#9ec9f2]">STEAM</span>`
+          : `<span class="rounded border border-[#e8a4c9] bg-[#361b3a] px-1.5 py-0.5 font-pixel text-[8px] text-[#e8a4c9]">SITE</span>`;
+        return `
+          <div class="rounded border border-[#5e3875] bg-[#180e22] p-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2 font-bold text-[#e8a4c9]">
+              <span class="flex items-center gap-1.5">${badge}<span>${c.author}</span></span>
+              <span class="font-retro text-sm text-[#9c78b0]">${c.time}</span>
+            </div>
+            <div class="mt-1 text-[#f3e6f7]">${c.text}</div>
           </div>
-          <div class="mt-1 text-[#f3e6f7]">${c.text}</div>
-        </div>
-      `).join("");
-      document.getElementById("comment-log-drawer").innerHTML = comments.length
-        ? comments.map(c => `<div>[${c.time}] ${c.author}: ${c.text}</div>`).join("")
+        `;
+      }).join("");
+
+      document.getElementById("comment-log-drawer").innerHTML = merged.length
+        ? merged.map((c) => `<div>[${(c.source || "site").toUpperCase()}] [${c.time}] ${c.author}: ${c.text}</div>`).join("")
         : "no comments logged yet.";
     }
 
@@ -783,19 +786,26 @@
       const author = (document.getElementById("comment-author").value || "anon :3").trim();
       const text = document.getElementById("comment-text").value.trim();
       if (!text) return;
-      const comments = JSON.parse(localStorage.getItem("paw_comments") || "[]");
-      comments.unshift({ author, text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
-      localStorage.setItem("paw_comments", JSON.stringify(comments));
+
+      const list = getSiteComments();
+      list.unshift({
+        id: `site-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        source: "site",
+        author,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      });
+      saveSiteComments(list);
       document.getElementById("comment-text").value = "";
-      loadComments();
-      showToast("posted!");
+      renderMergedComments();
+      showToast("posted & saved!");
     });
 
     function getFilteredSortedGames() {
       const q = (document.getElementById("game-search").value || "").trim().toLowerCase();
       const sort = document.getElementById("game-sort").value;
       return allGamesCache
-        .filter(g => (g.name || "").toLowerCase().includes(q))
+        .filter((g) => (g.name || "").toLowerCase().includes(q))
         .sort((a, b) => {
           if (sort === "2weeks") return (b.playtime_2weeks || 0) - (a.playtime_2weeks || 0);
           if (sort === "name") return (a.name || "").localeCompare(b.name || "");
@@ -812,7 +822,7 @@
       const slice = list.slice(steamPage * GAMES_PER_PAGE, (steamPage + 1) * GAMES_PER_PAGE);
       document.getElementById("paw-page-label").textContent = `${steamPage + 1} / ${totalPages}`;
 
-      document.getElementById("all-games-list").innerHTML = slice.map(g => {
+      document.getElementById("all-games-list").innerHTML = slice.map((g) => {
         const mins = g.playtime_forever || 0;
         const hrsLabel = mins === 0 ? "0 mins :3" : `${(mins / 60).toFixed(1)}h`;
         const w2 = g.playtime_2weeks ? ` • ${((g.playtime_2weeks) / 60).toFixed(1)}h/2w` : "";
@@ -820,27 +830,21 @@
           ? `https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/${g.img_icon_url}.jpg`
           : "";
         return `
-          <div class="flex items-center justify-between gap-2 rounded border border-[#5e3875] bg-[#180e22] px-3 py-2 text-xs">
+          <div class="flex items-center justify-between gap-2 rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-2 text-xs">
             <div class="flex min-w-0 items-center gap-2">
-              ${icon ? `<img src="${icon}" alt="" class="h-6 w-6 shrink-0 rounded-sm" />` : ""}
+              ${icon ? `<img src="${icon}" alt="" class="h-5 w-5 shrink-0 rounded-sm" />` : ""}
               <span class="truncate font-bold text-[#f3e6f7]">${g.name || "App " + g.appid}</span>
             </div>
-            <div class="flex shrink-0 items-center gap-2 font-retro text-sm text-[#c4a3d4]">
+            <div class="flex shrink-0 items-center gap-1.5 font-retro text-sm text-[#c4a3d4]">
               <span>${hrsLabel}${w2}</span>
-              <button type="button" data-appid="${g.appid}" class="y2k-btn steam-ach-btn px-2 py-0.5 font-pixel text-[9px]">ach</button>
+              <button type="button" data-appid="${g.appid}" class="y2k-btn steam-ach-btn px-1.5 py-0.5 font-pixel text-[9px]">ach</button>
             </div>
           </div>`;
       }).join("");
     }
 
-    document.getElementById("paw-prev-btn").addEventListener("click", () => {
-      steamPage--;
-      renderGamesList();
-    });
-    document.getElementById("paw-next-btn").addEventListener("click", () => {
-      steamPage++;
-      renderGamesList();
-    });
+    document.getElementById("paw-prev-btn").addEventListener("click", () => { steamPage--; renderGamesList(); });
+    document.getElementById("paw-next-btn").addEventListener("click", () => { steamPage++; renderGamesList(); });
 
     document.addEventListener("click", async (e) => {
       const btn = e.target.closest(".steam-ach-btn");
@@ -871,22 +875,21 @@
           document.getElementById("steam-game-text").textContent = p.gameextrainfo
             ? `playing ${p.gameextrainfo} ^w^`
             : "not in-game";
-          const online = p.personastate > 0;
-          document.getElementById("steam-status-dot").style.background = online ? "#5ce69f" : "#9c78b0";
+          document.getElementById("steam-status-dot").style.background = p.personastate > 0 ? "#5ce69f" : "#9c78b0";
         }
 
         const recent = Array.isArray(data.recentGames) ? data.recentGames : [];
         const mins2w = recent.reduce((s, g) => s + (g.playtime_2weeks || 0), 0);
-        document.getElementById("recent-activity-hours").textContent = `${(mins2w / 60).toFixed(1)} hours past 2 weeks`;
-        document.getElementById("recent-activity-list").innerHTML = recent.slice(0, 6).map(g => `
+        document.getElementById("recent-activity-hours").textContent = `${(mins2w / 60).toFixed(1)}h / 2w`;
+        document.getElementById("recent-activity-list").innerHTML = recent.slice(0, 5).map((g) => `
           <div class="flex items-center justify-between py-2 text-xs">
-            <span class="font-bold text-[#f3e6f7]">${g.name}</span>
-            <span class="font-retro text-base text-[#c4a3d4]">${((g.playtime_forever || 0) / 60).toFixed(1)} hrs</span>
+            <span class="truncate font-bold text-[#f3e6f7]">${g.name}</span>
+            <span class="shrink-0 font-retro text-base text-[#c4a3d4]">${((g.playtime_forever || 0) / 60).toFixed(1)} hrs</span>
           </div>
         `).join("");
 
         allGamesCache = Array.isArray(data.games) ? data.games : recent;
-        const tf2Game = allGamesCache.find(g => g.appid === 440);
+        const tf2Game = allGamesCache.find((g) => g.appid === 440);
         if (tf2Game) {
           document.getElementById("showcase-hours").textContent = Math.round((tf2Game.playtime_forever || 0) / 60);
         }
@@ -910,9 +913,15 @@
         document.getElementById("stat-game-count").textContent = count;
         document.getElementById("stat-total-hours").textContent = `${(totalMins / 60).toFixed(1)}h`;
         renderGamesList();
+
+        if (Array.isArray(data.steamComments)) {
+          latestSteamComments = data.steamComments;
+        }
+        renderMergedComments();
       } catch (err) {
         console.warn("Steam sync error:", err);
         document.getElementById("steam-game-text").textContent = "offline / sync error";
+        renderMergedComments();
       }
     }
 
@@ -920,7 +929,7 @@
     document.getElementById("game-sort").addEventListener("change", () => { steamPage = 0; renderGamesList(); });
 
     loadGifs();
-    loadComments();
+    renderMergedComments();
     syncSteam();
     setInterval(syncSteam, 60000);
   </script>
