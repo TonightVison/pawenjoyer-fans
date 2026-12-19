@@ -235,12 +235,16 @@
       border: 1px solid rgba(168, 117, 196, 0.6);
     }
 
+    .marquee-wrap {
+      pointer-events: none;
+    }
     .marquee-track {
       display: flex;
       width: max-content;
       animation: marqueeScroll 26s linear infinite;
+      animation-play-state: running !important;
+      pointer-events: none;
     }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -282,7 +286,7 @@
 
   <div class="mx-auto max-w-[980px] px-4 pt-4 sm:px-6 sm:pt-6">
 
-    <!-- Top Bar -->
+    <!-- Top Bar (never pauses on click/hover) -->
     <div class="y2k-box mb-5 overflow-hidden">
       <div class="pride-rainbow"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 bg-[#1a0f24] px-3 py-1.5 text-xs font-bold text-[#c4a3d4]">
@@ -646,6 +650,7 @@
     let latestSteamComments = [];
     let steamPage = 0;
     const GAMES_PER_PAGE = 4;
+    const achCache = new Map();
 
     const PERSONA_LABELS = {
       0: "Offline", 1: "Online", 2: "Busy", 3: "Away",
@@ -805,6 +810,25 @@
         });
     }
 
+    async function prefetchAchievements(appids) {
+      const missing = appids.filter((id) => !achCache.has(id));
+      if (!missing.length) return;
+      let idx = 0;
+      async function worker() {
+        while (idx < missing.length) {
+          const appid = missing[idx++];
+          try {
+            const r = await fetch(`${WORKER_URL}?appid=${encodeURIComponent(appid)}`);
+            const d = await r.json();
+            achCache.set(appid, d.total > 0 ? `${d.unlocked}/${d.total}` : "0 ach");
+          } catch {
+            achCache.set(appid, "n/a");
+          }
+        }
+      }
+      await Promise.all(Array.from({ length: Math.min(4, missing.length) }, worker));
+    }
+
     function renderGamesList() {
       const list = getFilteredSortedGames();
       const totalPages = Math.max(1, Math.ceil(list.length / GAMES_PER_PAGE));
@@ -818,6 +842,7 @@
         const mins = g.playtime_forever || 0;
         const hrsLabel = mins === 0 ? "0 mins :3" : `${(mins / 60).toFixed(1)}h`;
         const w2 = g.playtime_2weeks ? ` • ${((g.playtime_2weeks) / 60).toFixed(1)}h/2w` : "";
+        const achText = achCache.get(g.appid) ?? "loading...";
         const icon = g.img_icon_url
           ? `https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/${g.img_icon_url}.jpg`
           : "";
@@ -827,30 +852,27 @@
               ${icon ? `<img src="${icon}" alt="" class="h-5 w-5 shrink-0 rounded-sm" />` : ""}
               <span class="truncate font-bold text-[#f3e6f7]">${g.name || "App " + g.appid}</span>
             </div>
-            <div class="flex shrink-0 items-center gap-1.5 font-retro text-sm text-[#c4a3d4]">
+            <div class="flex shrink-0 items-center gap-2 font-retro text-sm text-[#c4a3d4]">
               <span>${hrsLabel}${w2}</span>
-              <button type="button" data-appid="${g.appid}" class="y2k-btn steam-ach-btn px-1.5 py-0.5 font-pixel text-[9px]">ach</button>
+              <span class="rounded border border-[#5e3875] bg-[#241433] px-1.5 py-0.5 text-xs text-[#e8a4c9]">${achText}</span>
             </div>
           </div>`;
       }).join("");
+
+      const activeIds = slice.map((g) => g.appid).join(",");
+      prefetchAchievements(slice.map((g) => g.appid)).then(() => {
+        const currentSlice = getFilteredSortedGames().slice(steamPage * GAMES_PER_PAGE, (steamPage + 1) * GAMES_PER_PAGE);
+        if (currentSlice.map((g) => g.appid).join(",") === activeIds) {
+          document.querySelectorAll("#all-games-list > div").forEach((row, i) => {
+            const badge = row.querySelector("span:last-child");
+            if (badge && slice[i]) badge.textContent = achCache.get(slice[i].appid);
+          });
+        }
+      });
     }
 
     document.getElementById("paw-prev-btn").addEventListener("click", () => { steamPage--; renderGamesList(); });
     document.getElementById("paw-next-btn").addEventListener("click", () => { steamPage++; renderGamesList(); });
-
-    document.addEventListener("click", async (e) => {
-      const btn = e.target.closest(".steam-ach-btn");
-      if (!btn) return;
-      const appid = btn.dataset.appid;
-      btn.textContent = "...";
-      try {
-        const r = await fetch(`${WORKER_URL}?appid=${encodeURIComponent(appid)}`);
-        const d = await r.json();
-        btn.textContent = d.total > 0 ? `${d.unlocked}/${d.total}` : "n/a";
-      } catch {
-        btn.textContent = "err";
-      }
-    });
 
     async function syncSteam() {
       try {
@@ -908,9 +930,6 @@
 
         if (Array.isArray(data.steamComments)) {
           latestSteamComments = data.steamComments;
-        }
-        if (!latestSteamComments.length && data.steamCommentsSource === "none") {
-          console.info("Steam returned no public comment blocks (empty thread or auth wall).");
         }
         renderMergedComments();
       } catch (err) {
