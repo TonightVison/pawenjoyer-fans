@@ -408,7 +408,6 @@
 
       <!-- Left Column (8 cols) -->
       <div class="flex flex-col gap-6 lg:col-span-8">
-        <!-- Bio & Specs -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between">
             <h2 class="font-pixel text-xs tracking-wide">hiii</h2>
@@ -441,7 +440,6 @@
           </div>
         </section>
 
-        <!-- Favorite Game Showcase -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between">
             <h2 class="font-pixel text-xs tracking-wide">Favorite Game Showcase</h2>
@@ -503,7 +501,6 @@
           </div>
         </section>
 
-        <!-- GIF Wall -->
         <section id="gif-wall" class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">GIF &amp; Stamp Wall :3</h2>
@@ -517,7 +514,6 @@
           </div>
         </section>
 
-        <!-- Merged Guestbook (Site + Steam) -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">Guestbook &amp; Comments</h2>
@@ -542,7 +538,6 @@
 
       <!-- Right Column (4 cols) -->
       <aside class="flex flex-col gap-6 lg:col-span-4">
-        <!-- Profile Stats -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header"><h2 class="font-pixel text-xs tracking-wide">Profile Stats</h2></div>
           <div class="space-y-2 p-4 text-xs font-bold">
@@ -562,7 +557,6 @@
           </div>
         </section>
 
-        <!-- Recent Activity -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">Recent Activity</h2>
@@ -571,7 +565,6 @@
           <div id="recent-activity-list" class="divide-y divide-dashed divide-[#5e3875] px-3 py-1"></div>
         </section>
 
-        <!-- All Steam Games (Paw Arrow Carousel) -->
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">All Steam Games</h2>
@@ -610,7 +603,6 @@
     </main>
   </div>
 
-  <!-- Modals -->
   <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
@@ -916,6 +908,9 @@
 
         if (Array.isArray(data.steamComments)) {
           latestSteamComments = data.steamComments;
+        }
+        if (!latestSteamComments.length && data.steamCommentsSource === "none") {
+          console.info("Steam returned no public comment blocks (empty thread or auth wall).");
         }
         renderMergedComments();
       } catch (err) {
