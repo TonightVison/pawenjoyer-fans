@@ -286,7 +286,7 @@
   <div class="mx-auto max-w-[980px] px-4 pt-4 sm:px-6 sm:pt-6">
 
     <!-- Top Bar -->
-    <div class="y2k-box mb-4 overflow-hidden">
+    <div class="y2k-box mb-5 overflow-hidden">
       <div class="pride-rainbow"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 bg-[#1a0f24] px-3 py-1.5 text-xs font-bold text-[#c4a3d4]">
         <div class="marquee-wrap flex-1 overflow-hidden">
@@ -304,21 +304,6 @@
         </button>
       </div>
       <div class="pride-femboy"></div>
-    </div>
-
-    <!-- Music Bar -->
-    <div class="y2k-box mb-5 flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs">
-      <div class="flex items-center gap-2">
-        <span class="font-pixel text-[9px] text-[#e8a4c9]">♪ now playing:</span>
-        <span id="music-title" class="font-retro text-base text-[#f3e6f7]">demo loop :3</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button type="button" onclick="prevTrack()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">&lt;</button>
-        <button id="music-play-btn" type="button" onclick="toggleMusic()" class="y2k-btn px-2.5 py-0.5 font-pixel text-[9px]">play</button>
-        <button type="button" onclick="nextTrack()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">&gt;</button>
-        <input type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume"
-          oninput="bgAudio.volume = Number(this.value)" class="w-16 accent-[#e8a4c9]" />
-      </div>
     </div>
 
     <!-- Collar & Bell Divider -->
@@ -399,6 +384,9 @@
                 <button type="button" onclick="navigator.clipboard?.writeText('l0_0lmi');showToast('copied discord: l0_0lmi');" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   discord: l0_0lmi
                 </button>
+                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="y2k-btn border-[#e8a4c9] px-2.5 py-1 font-pixel text-[9px] text-[#e8a4c9]">
+                  NSFW
+                </a>
               </div>
             </div>
           </div>
@@ -476,7 +464,7 @@
               <img
                 src="team fortress 2.jpg"
                 alt="Team Fortress 2"
-                class="aspect-[460/215] h-auto w-full shrink-0 rounded border border-[#a875c4] bg-[#140b1c] object-contain sm:w-44"
+                class="aspect-[460/215] h-auto w-full shrink-0 rounded border border-[#a875c4] bg-[#140b1c] object-cover sm:w-52"
                 onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg'"
               />
               <div class="flex-1">
@@ -505,22 +493,22 @@
 
             <div class="mt-4 border-t border-dashed border-[#5e3875] pt-3">
               <div class="mb-2 font-pixel text-[9px] text-[#a875c4]">ALSO IN MY ROTATION :3</div>
-              <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <div class="flex items-center gap-2 rounded border border-[#5e3875] bg-[#180e22] p-1.5">
-                  <img src="team fortress 2.jpg" alt="TF2" class="h-7 w-7 shrink-0 rounded-sm object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg'" />
-                  <span class="truncate font-retro text-xs text-[#e5d1ee]">TF2</span>
+              <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
+                  <img src="team fortress 2.jpg" alt="TF2" class="h-20 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg'" />
+                  <div class="truncate px-1.5 py-1 text-center font-retro text-sm text-[#e5d1ee]">TF2</div>
                 </div>
-                <div class="flex items-center gap-2 rounded border border-[#5e3875] bg-[#180e22] p-1.5">
-                  <img src="Terraria.png" alt="Terraria" class="h-7 w-7 shrink-0 rounded-sm object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg'" />
-                  <span class="truncate font-retro text-xs text-[#e5d1ee]">Terraria</span>
+                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
+                  <img src="Terraria.png" alt="Terraria" class="h-20 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg'" />
+                  <div class="truncate px-1.5 py-1 text-center font-retro text-sm text-[#e5d1ee]">Terraria</div>
                 </div>
-                <div class="flex items-center gap-2 rounded border border-[#5e3875] bg-[#180e22] p-1.5">
-                  <img src="cs2.png" alt="CS2" class="h-7 w-7 shrink-0 rounded-sm object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg'" />
-                  <span class="truncate font-retro text-xs text-[#e5d1ee]">CS2</span>
+                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
+                  <img src="cs2.png" alt="CS2" class="h-20 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg'" />
+                  <div class="truncate px-1.5 py-1 text-center font-retro text-sm text-[#e5d1ee]">CS2</div>
                 </div>
-                <div class="flex items-center gap-2 rounded border border-[#5e3875] bg-[#180e22] p-1.5">
-                  <img src="lfd2.png" alt="L4D2" class="h-7 w-7 shrink-0 rounded-sm object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg'" />
-                  <span class="truncate font-retro text-xs text-[#e5d1ee]">L4D2</span>
+                <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
+                  <img src="lfd2.png" alt="L4D2" class="h-20 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg'" />
+                  <div class="truncate px-1.5 py-1 text-center font-retro text-sm text-[#e5d1ee]">L4D2</div>
                 </div>
               </div>
             </div>
@@ -693,7 +681,6 @@
     const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
     const SITE_COMMENTS_KEY = "paw_site_comments_v1";
     const GIF_PINS_KEY = "paw_gif_pins_v5";
-    const MUSIC_PLAYLIST_KEY = "paw_music_playlist_v1";
     const GIF_FOLDER = "./";
     let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
     let pawTrailEnabled = true;
@@ -722,82 +709,6 @@
       { url: `${GIF_FOLDER}goon.mp4`, caption: "goon loop", rot: "-1.5deg" },
       { url: `${GIF_FOLDER}gay.gif`, caption: "gay >w<", rot: "2deg" }
     ];
-
-    const DEFAULT_TRACKS = [
-      { title: "demo loop :3", url: "" }
-    ];
-
-    const bgAudio = new Audio();
-    bgAudio.preload = "metadata";
-    bgAudio.volume = 0.35;
-    let trackIndex = 0;
-
-    function loadTracks() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(MUSIC_PLAYLIST_KEY) || "null");
-        if (Array.isArray(saved) && saved.length) return saved;
-      } catch {}
-      return DEFAULT_TRACKS;
-    }
-
-    function syncMusicUi() {
-      const tracks = loadTracks();
-      const t = tracks[trackIndex] || tracks[0];
-      const titleEl = document.getElementById("music-title");
-      const btn = document.getElementById("music-play-btn");
-      if (titleEl) titleEl.textContent = t?.title || "no track";
-      if (btn) btn.textContent = bgAudio.paused ? "play" : "pause";
-    }
-
-    function loadTrack(idx, autoplay = false) {
-      const tracks = loadTracks();
-      if (!tracks.length) return;
-      trackIndex = ((idx % tracks.length) + tracks.length) % tracks.length;
-      const t = tracks[trackIndex];
-      bgAudio.src = t.url || "";
-      syncMusicUi();
-      if (autoplay && t.url) {
-        bgAudio.play().then(syncMusicUi).catch(() => {
-          showToast("tap play to allow audio :3");
-          syncMusicUi();
-        });
-      }
-    }
-
-    function toggleMusic() {
-      const tracks = loadTracks();
-      const t = tracks[trackIndex] || tracks[0];
-      if (!t?.url) {
-        showToast("add an .mp3/.ogg url first :3");
-        return;
-      }
-      if (!bgAudio.src) bgAudio.src = t.url;
-      if (bgAudio.paused) {
-        bgAudio.play().then(syncMusicUi).catch(() => showToast("couldn't play track"));
-      } else {
-        bgAudio.pause();
-        syncMusicUi();
-      }
-    }
-
-    function nextTrack() { loadTrack(trackIndex + 1, !bgAudio.paused); }
-    function prevTrack() { loadTrack(trackIndex - 1, !bgAudio.paused); }
-
-    function addMusicTrack(title, url) {
-      const cleanUrl = String(url || "").trim();
-      if (!cleanUrl) return;
-      const cleanTitle = String(title || "").trim() || cleanUrl.split("/").pop() || "track";
-      const tracks = loadTracks().filter((x) => x.url);
-      tracks.push({ title: cleanTitle, url: cleanUrl });
-      localStorage.setItem(MUSIC_PLAYLIST_KEY, JSON.stringify(tracks.slice(0, 20)));
-      trackIndex = tracks.length - 1;
-      loadTrack(trackIndex, true);
-      showToast("added track! :3");
-    }
-
-    bgAudio.addEventListener("ended", nextTrack);
-    bgAudio.addEventListener("play", syncMusicUi);
-    bgAudio.addEventListener("pause", syncMusicUi);
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -982,10 +893,6 @@
       }
     }
 
-    function toggleLogDrawer() {
-      document.getElementById("comment-log-drawer")?.classList.toggle("hidden");
-    }
-
     document.getElementById("comment-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const author = (document.getElementById("comment-author")?.value || "").trim() || "anon paw";
@@ -1135,7 +1042,6 @@
       showToast("worker saved! :3");
     }
 
-    loadTrack(0, false);
     renderGifPins();
     renderComments();
     renderGames();
