@@ -339,7 +339,7 @@
               <div class="rounded border-2 border-[#a875c4] bg-[#180e22] p-1 shadow-[3px_3px_0_rgba(8,3,14,0.65)]">
                 <img
                   id="profile-avatar-img"
-                  src="https://placehold.co/184x184/2a183b/e8a4c9?text=paw+:3"
+                  src="./avatar.gif"
                   alt="paw enjoyer :3 avatar"
                   class="avatar-ring h-28 w-28 rounded-sm object-cover sm:h-32 sm:w-32"
                   onerror="this.onerror=null;this.src='https://placehold.co/184x184/2a183b/e8a4c9?text=paw+:3'"
@@ -506,6 +506,7 @@
         <section id="gif-wall" class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">GIF &amp; Stamp Wall :3</h2>
+            <span class="font-retro text-sm text-[#c4a3d4]">tap video to play/pause</span>
           </div>
           <div class="sock-stripe"></div>
           <div class="p-4">
@@ -656,8 +657,8 @@
   <script>
     const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
     const SITE_COMMENTS_KEY = "paw_site_comments_v1";
-    const GIF_PINS_KEY = "paw_gif_pins_v1";
-    const GIF_FOLDER = "./gifs/";
+    const GIF_PINS_KEY = "paw_gif_pins_v2";
+    const GIF_FOLDER = "./";
     let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
     let pawTrailEnabled = true;
     let allGamesCache = [];
@@ -753,6 +754,19 @@
       return DEFAULT_GIFS;
     }
 
+    function kickVideos(grid) {
+      grid.querySelectorAll("video").forEach((video) => {
+        video.muted = true;
+        const p = video.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            const btn = video.parentElement?.querySelector("[data-play-btn]");
+            if (btn) btn.classList.remove("hidden");
+          });
+        }
+      });
+    }
+
     function renderGifPins() {
       const grid = document.getElementById("gif-grid");
       if (!grid) return;
@@ -762,7 +776,16 @@
         const caption = escapeHtml(p.caption || "");
         const isVideo = /\.mp4(\?|#|$)/i.test(src);
         const media = isVideo
-          ? `<video src="${escapeHtml(src)}" autoplay loop muted playsinline class="h-20 w-full rounded-sm object-cover"></video>`
+          ? `
+            <div class="relative">
+              <video src="${escapeHtml(src)}" autoplay loop muted playsinline preload="metadata"
+                class="h-20 w-full cursor-pointer rounded-sm object-cover bg-[#140b1c]"
+                onclick="if(this.paused){this.play().catch(()=>{});}else{this.pause();}"></video>
+              <button type="button" data-play-btn
+                onclick="const v=this.previousElementSibling;if(v){v.muted=true;v.play().then(()=>this.classList.add('hidden')).catch(()=>{});}"
+                class="y2k-btn absolute inset-0 m-auto hidden h-7 w-14 font-pixel text-[9px]">play</button>
+            </div>
+          `
           : `<img src="${escapeHtml(src)}" alt="${caption || "gif"}" class="h-20 w-full rounded-sm object-cover" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
         return `
           <div class="polaroid" style="transform: rotate(${escapeHtml(p.rot || "0deg")});">
@@ -771,6 +794,7 @@
           </div>
         `;
       }).join("");
+      kickVideos(grid);
     }
 
     function addGifPin() {
