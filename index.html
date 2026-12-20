@@ -217,6 +217,7 @@
       position: relative;
       transition: transform 0.15s ease, border-color 0.15s ease;
       border-radius: 3px;
+      cursor: pointer;
     }
     .polaroid:hover {
       transform: rotate(0deg) scale(1.03) !important;
@@ -376,6 +377,14 @@
                 <span class="blinkie blinkie-rainbow">boykisser</span>
                 <span class="blinkie blinkie-pink">paw addict</span>
               </div>
+              <div class="mt-2 flex flex-wrap justify-center gap-1.5 sm:justify-start">
+                <a href="https://steamcommunity.com/id/pawjobsenjoyerxD" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                  steam :3
+                </a>
+                <button type="button" onclick="navigator.clipboard?.writeText('l0_0lmi');showToast('copied discord: l0_0lmi');" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                  discord: l0_0lmi
+                </button>
+              </div>
             </div>
           </div>
 
@@ -506,11 +515,11 @@
         <section id="gif-wall" class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">GIF &amp; Stamp Wall :3</h2>
-            <span class="font-retro text-sm text-[#c4a3d4]">tap video to play/pause</span>
+            <span class="font-retro text-sm text-[#c4a3d4]">click to full screen</span>
           </div>
           <div class="sock-stripe"></div>
           <div class="p-4">
-            <div id="gif-grid" class="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4"></div>
+            <div id="gif-grid" class="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-3 lg:grid-cols-5"></div>
           </div>
         </section>
 
@@ -595,6 +604,17 @@
     </main>
   </div>
 
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)closeLightbox()">
+    <div class="y2k-box max-h-[92vh] w-full max-w-3xl overflow-hidden">
+      <div class="y2k-header flex items-center justify-between">
+        <span id="lightbox-caption" class="font-pixel text-xs">preview :3</span>
+        <button type="button" onclick="closeLightbox()" class="font-pixel text-xs">X</button>
+      </div>
+      <div id="lightbox-body" class="flex max-h-[82vh] items-center justify-center bg-[#120b18] p-3"></div>
+    </div>
+  </div>
+
   <!-- About Me Modal -->
   <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" onclick="if(event.target===this)toggleModal('about-modal',false)">
     <div class="y2k-box w-full max-w-md overflow-hidden">
@@ -657,7 +677,7 @@
   <script>
     const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
     const SITE_COMMENTS_KEY = "paw_site_comments_v1";
-    const GIF_PINS_KEY = "paw_gif_pins_v2";
+    const GIF_PINS_KEY = "paw_gif_pins_v4";
     const GIF_FOLDER = "./";
     let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
     let pawTrailEnabled = true;
@@ -674,11 +694,19 @@
     const FALLBACK_AVATAR_SVG =
       "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='4' fill='%232a183b'/%3E%3Cellipse cx='18' cy='22' rx='7' ry='5.5' fill='%23e8a4c9'/%3E%3C/svg%3E";
 
+    const LOCAL_GAME_FALLBACKS = {
+      440: "team fortress 2.jpg",
+      105600: "Terraria.png",
+      730: "cs2.png",
+      550: "lfd2.png"
+    };
+
     const DEFAULT_GIFS = [
       { url: `${GIF_FOLDER}ssstwitter.com_1797736151213.gif`, caption: "clip :3", rot: "-2deg" },
       { url: `${GIF_FOLDER}gayeyes.gif`, caption: "gay eyes", rot: "2deg" },
       { url: `${GIF_FOLDER}goon.mp4`, caption: "goon loop", rot: "-1.5deg" },
-      { url: `${GIF_FOLDER}gay.gif`, caption: "gay >w<", rot: "2.5deg" }
+      { url: `${GIF_FOLDER}gay.gif`, caption: "gay >w<", rot: "2.5deg" },
+      { url: `${GIF_FOLDER}ssstwitter.com_1797736151213.mp4`, caption: "new clip >w<", rot: "-1deg" }
     ];
 
     function showToast(msg) {
@@ -706,6 +734,29 @@
       el.classList.toggle("flex", open);
     }
 
+    function openLightbox(src, caption, isVideo) {
+      const modal = document.getElementById("lightbox-modal");
+      const body = document.getElementById("lightbox-body");
+      const label = document.getElementById("lightbox-caption");
+      if (!modal || !body) return;
+      if (label) label.textContent = caption || "preview :3";
+      body.innerHTML = isVideo
+        ? `<video src="${escapeHtml(src)}" autoplay loop controls playsinline class="max-h-[76vh] w-auto max-w-full rounded"></video>`
+        : `<img src="${escapeHtml(src)}" alt="${escapeHtml(caption || "preview")}" class="max-h-[76vh] w-auto max-w-full rounded object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightbox-modal");
+      const body = document.getElementById("lightbox-body");
+      if (body) body.innerHTML = "";
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
     function togglePawTrail() {
       pawTrailEnabled = !pawTrailEnabled;
       const btn = document.getElementById("paw-toggle-btn");
@@ -727,6 +778,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeLightbox();
         ["about-modal", "avatar-modal", "gif-modal"].forEach((id) => toggleModal(id, false));
       }
     });
@@ -758,12 +810,7 @@
       grid.querySelectorAll("video").forEach((video) => {
         video.muted = true;
         const p = video.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {
-            const btn = video.parentElement?.querySelector("[data-play-btn]");
-            if (btn) btn.classList.remove("hidden");
-          });
-        }
+        if (p && typeof p.catch === "function") p.catch(() => {});
       });
     }
 
@@ -771,29 +818,31 @@
       const grid = document.getElementById("gif-grid");
       if (!grid) return;
       const pins = loadGifPins();
-      grid.innerHTML = pins.map((p) => {
+      grid.innerHTML = pins.map((p, idx) => {
         const src = normalizeGifUrl(p.url);
         const caption = escapeHtml(p.caption || "");
         const isVideo = /\.mp4(\?|#|$)/i.test(src);
         const media = isVideo
-          ? `
-            <div class="relative">
-              <video src="${escapeHtml(src)}" autoplay loop muted playsinline preload="metadata"
-                class="h-20 w-full cursor-pointer rounded-sm object-cover bg-[#140b1c]"
-                onclick="if(this.paused){this.play().catch(()=>{});}else{this.pause();}"></video>
-              <button type="button" data-play-btn
-                onclick="const v=this.previousElementSibling;if(v){v.muted=true;v.play().then(()=>this.classList.add('hidden')).catch(()=>{});}"
-                class="y2k-btn absolute inset-0 m-auto hidden h-7 w-14 font-pixel text-[9px]">play</button>
-            </div>
-          `
-          : `<img src="${escapeHtml(src)}" alt="${caption || "gif"}" class="h-20 w-full rounded-sm object-cover" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
+          ? `<video src="${escapeHtml(src)}" autoplay loop muted playsinline preload="metadata" class="h-24 w-full rounded-sm bg-[#140b1c] object-contain"></video>`
+          : `<img src="${escapeHtml(src)}" alt="${caption || "gif"}" class="h-24 w-full rounded-sm bg-[#140b1c] object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
         return `
-          <div class="polaroid" style="transform: rotate(${escapeHtml(p.rot || "0deg")});">
+          <div class="polaroid" data-pin-idx="${idx}" style="transform: rotate(${escapeHtml(p.rot || "0deg")});">
             ${media}
             <div class="mt-1.5 truncate text-center font-retro text-sm text-[#e8a4c9]">${caption}</div>
           </div>
         `;
       }).join("");
+
+      grid.querySelectorAll(".polaroid").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.getAttribute("data-pin-idx"));
+          const pin = pins[idx];
+          if (!pin) return;
+          const src = normalizeGifUrl(pin.url);
+          openLightbox(src, pin.caption || ":3", /\.mp4(\?|#|$)/i.test(src));
+        });
+      });
+
       kickVideos(grid);
     }
 
@@ -866,6 +915,17 @@
       showToast("posted! :3");
     });
 
+    function getGameThumb(g) {
+      const appid = Number(g.appid);
+      if (g.img_icon_url && appid) {
+        return `https://media.steampowered.com/steamcommunity/public/images/apps/${appid}/${g.img_icon_url}.jpg`;
+      }
+      if (appid) {
+        return `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`;
+      }
+      return LOCAL_GAME_FALLBACKS[appid] || FALLBACK_AVATAR_SVG;
+    }
+
     function renderGames() {
       const q = (document.getElementById("game-search")?.value || "").trim().toLowerCase();
       const sort = document.getElementById("game-sort")?.value || "forever";
@@ -885,10 +945,19 @@
       if (list) {
         list.innerHTML = slice.map((g) => {
           const hrs = ((Number(g.playtime_forever) || 0) / 60).toFixed(1);
+          const appid = Number(g.appid);
+          const thumb = escapeHtml(getGameThumb(g));
+          const headerFallback = appid
+            ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`
+            : (LOCAL_GAME_FALLBACKS[appid] || FALLBACK_AVATAR_SVG);
           return `
-            <div class="flex items-center justify-between rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-1.5 text-xs">
-              <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(g.name)}</span>
-              <span class="ml-2 shrink-0 font-retro text-base text-[#e8a4c9]">${hrs}h</span>
+            <div class="flex items-center justify-between gap-2 rounded border border-[#5e3875] bg-[#180e22] px-2 py-1.5 text-xs">
+              <div class="flex min-w-0 items-center gap-2">
+                <img src="${thumb}" alt="" class="h-7 w-12 shrink-0 rounded-sm border border-[#5e3875] bg-[#140b1c] object-cover"
+                  onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='${escapeHtml(headerFallback)}';}else{this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';}" />
+                <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(g.name)}</span>
+              </div>
+              <span class="shrink-0 font-retro text-base text-[#e8a4c9]">${hrs}h</span>
             </div>
           `;
         }).join("");
