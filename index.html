@@ -362,7 +362,7 @@
                 </span>
               </div>
               <p class="mt-1 text-sm font-bold text-[#c4a3d4]">
-                19 &bull; Same Rig, Different Account &bull; uwu
+                20 &bull; Same Rig, Different Account &bull; uwu
               </p>
               <div class="mt-1.5 flex items-center justify-center gap-2 text-xs font-bold text-[#7ad9a8] sm:justify-start">
                 <span id="steam-status-dot" class="inline-block h-2.5 w-2.5 rounded-full border border-[#2a6e4a] bg-[#5ce69f]"></span>
@@ -396,6 +396,8 @@
               </div>
             </div>
             <div class="font-retro text-sm text-[#9c78b0]">steam_id: pawjobsenjoyerxD</div>
+            <button type="button" onclick="toggleModal('about-modal', true)" class="y2k-btn mt-1 px-2.5 py-1 font-pixel text-[9px]">
+              about me :3
             </button>
           </div>
         </div>
@@ -514,9 +516,6 @@
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">Guestbook &amp; Comments</h2>
-            <button type="button" onclick="toggleLogDrawer()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
-              comment log (<span id="log-count">0</span>)
-            </button>
           </div>
           <div class="lace-ruffle"></div>
           <div class="p-4">
@@ -542,11 +541,9 @@
               <span class="text-[#c4a3d4]">Games Owned</span>
               <span id="stat-game-count" class="text-[#f3e6f7]">12</span>
             </div>
-            <div class="flex justify-between border-b border-dashed border-[#5e3875] pb-1">
+            <div class="flex justify-between">
               <span class="text-[#c4a3d4]">Total Hours</span>
               <span id="stat-total-hours" class="text-[#e8a4c9]">2,256.4h</span>
-            </div>
-            <div class="mt-3 flex flex-wrap gap-2"
             </div>
           </div>
         </section>
@@ -597,7 +594,32 @@
     </main>
   </div>
 
-  <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+  <!-- About Me Modal -->
+  <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" onclick="if(event.target===this)toggleModal('about-modal',false)">
+    <div class="y2k-box w-full max-w-md overflow-hidden">
+      <div class="y2k-header flex items-center justify-between">
+        <span class="font-pixel text-xs">about me :3</span>
+        <button type="button" onclick="toggleModal('about-modal', false)" class="font-pixel text-xs">X</button>
+      </div>
+      <div class="space-y-3 p-4 text-xs leading-relaxed text-[#f3e6f7]">
+        <p class="font-extrabold text-[#e8a4c9]">hiya, i'm paw ^w^</p>
+        <p>
+          20, furry, and usually spending my time in <strong class="text-[#e8a4c9]">IT administration</strong>—keeping servers, scripts, and networks from catching fire before logging off to play games.
+        </p>
+        <p>
+          My fursona is a <strong class="text-[#e8a4c9]">deer</strong> (soft ears, cozy vibes, easily distracted by paws and late-night lobbies). When I'm not fixing configs, I'm rotating through TF2, CS2, L4D2, VRChat, and Minecraft.
+        </p>
+        <div class="lace-box p-2.5 font-retro text-base text-[#c4a3d4]">
+          <div><span class="text-[#e8a4c9]">age:</span> 20</div>
+          <div><span class="text-[#e8a4c9]">sona:</span> deer</div>
+          <div><span class="text-[#e8a4c9]">day job:</span> IT admin</div>
+          <div><span class="text-[#e8a4c9]">vibe:</span> cozy chaos &gt;w&lt;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" onclick="if(event.target===this)toggleModal('avatar-modal',false)">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
         <span class="font-pixel text-xs">Worker Settings</span>
@@ -613,7 +635,7 @@
     </div>
   </div>
 
-  <div id="gif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+  <div id="gif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" onclick="if(event.target===this)toggleModal('gif-modal',false)">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
         <span class="font-pixel text-xs">Pin GIF / Stamp</span>
@@ -635,6 +657,7 @@
     const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
     const SITE_COMMENTS_KEY = "paw_site_comments_v1";
     const GIF_PINS_KEY = "paw_gif_pins_v1";
+    const GIF_FOLDER = "./gifs/";
     let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
     let pawTrailEnabled = true;
     let allGamesCache = [];
@@ -648,323 +671,285 @@
     };
 
     const FALLBACK_AVATAR_SVG =
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='4' fill='%232a183b'/%3E%3Cellipse cx='18' cy='22' rx='7' ry='5.5' fill='%23e8a4c9'/%3E%3Ccircle cx='10.5' cy='14' r='2.8' fill='%23e8a4c9'/%3E%3Ccircle cx='15.2' cy='10' r='2.8' fill='%23e8a4c9'/%3E%3Ccircle cx='20.8' cy='10' r='2.8' fill='%23e8a4c9'/%3E%3Ccircle cx='25.5' cy='14' r='2.8' fill='%23e8a4c9'/%3E%3C/svg%3E";
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='4' fill='%232a183b'/%3E%3Cellipse cx='18' cy='22' rx='7' ry='5.5' fill='%23e8a4c9'/%3E%3C/svg%3E";
 
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getGameDisplayName(g) {
-      return (g && (g.name || g.title)) || `App ${g.appid}`;
-    }
-
-    function getGameIconUrl(g) {
-      if (g && g.img_icon_url && g.appid) {
-        return `https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/${g.img_icon_url}.jpg`;
-      }
-      if (g && g.appid) {
-        return `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`;
-      }
-      return FALLBACK_AVATAR_SVG;
-    }
+    const DEFAULT_GIFS = [
+      { url: `${GIF_FOLDER}ssstwitter.com_1797736151213.gif`, caption: "clip :3", rot: "-2deg" },
+      { url: `${GIF_FOLDER}gayeyes.gif`, caption: "gay eyes", rot: "2deg" },
+      { url: `${GIF_FOLDER}goon.mp4`, caption: "goon loop", rot: "-1.5deg" },
+      { url: `${GIF_FOLDER}gay.gif`, caption: "gay >w<", rot: "2.5deg" }
+    ];
 
     function showToast(msg) {
       const el = document.getElementById("toast");
-      document.getElementById("toast-msg").textContent = msg;
+      const text = document.getElementById("toast-msg");
+      if (!el || !text) return;
+      text.textContent = msg;
       el.classList.remove("hidden");
       el.classList.add("flex");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => {
         el.classList.add("hidden");
         el.classList.remove("flex");
-      }, 2200);
+      }, 2400);
     }
 
     function toggleModal(id, open) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (open) {
-        if (id === "avatar-modal") {
-          document.getElementById("cfg-worker-url").value = WORKER_URL;
-        }
-        el.classList.remove("hidden");
-        el.classList.add("flex");
-      } else {
-        el.classList.add("hidden");
-        el.classList.remove("flex");
+      if (id === "avatar-modal" && open) {
+        const input = document.getElementById("cfg-worker-url");
+        if (input) input.value = WORKER_URL;
       }
-    }
-
-    function saveWorkerConfig() {
-      const val = (document.getElementById("cfg-worker-url").value || "").trim().replace(/\/+$/, "");
-      WORKER_URL = val || DEFAULT_WORKER;
-      localStorage.setItem("paw_worker_url", WORKER_URL);
-      toggleModal("avatar-modal", false);
-      showToast("worker saved! syncing...");
-      syncSteamData();
+      el.classList.toggle("hidden", !open);
+      el.classList.toggle("flex", open);
     }
 
     function togglePawTrail() {
       pawTrailEnabled = !pawTrailEnabled;
-      document.getElementById("paw-toggle-btn").textContent = `paw trail: ${pawTrailEnabled ? "ON" : "OFF"}`;
-      showToast(pawTrailEnabled ? "paw trail ON" : "paw trail OFF");
+      const btn = document.getElementById("paw-toggle-btn");
+      if (btn) btn.textContent = `paw trail: ${pawTrailEnabled ? "ON" : "OFF"}`;
+      showToast(pawTrailEnabled ? "paw trail ON :3" : "paw trail OFF");
     }
 
     document.addEventListener("pointermove", (e) => {
-      if (!pawTrailEnabled || Math.random() > 0.14) return;
+      if (!pawTrailEnabled || Math.random() > 0.25) return;
       const paw = document.createElement("div");
       paw.className = "paw-trail";
       paw.style.left = `${e.clientX}px`;
       paw.style.top = `${e.clientY}px`;
-      paw.style.setProperty("--rot", `${(Math.random() * 40 - 20).toFixed(1)}deg`);
-      paw.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="#e8a4c9"><ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/></svg>`;
+      paw.style.setProperty("--rot", `${(Math.random() * 50 - 25).toFixed(0)}deg`);
+      paw.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#e8a4c9"><ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/><circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/><circle cx="14" cy="6.2" r="2.3"/><circle cx="17.8" cy="9.5" r="2.3"/></svg>`;
       document.body.appendChild(paw);
       setTimeout(() => paw.remove(), 900);
     });
 
-    function getGifPins() {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["about-modal", "avatar-modal", "gif-modal"].forEach((id) => toggleModal(id, false));
+      }
+    });
+
+    function normalizeGifUrl(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return FALLBACK_AVATAR_SVG;
+      if (/^(https?:\/\/|data:|\/|\.\.?\/)/i.test(clean)) return clean;
+      return `${GIF_FOLDER}${clean}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadGifPins() {
       try {
         const saved = JSON.parse(localStorage.getItem(GIF_PINS_KEY) || "null");
         if (Array.isArray(saved) && saved.length) return saved;
       } catch {}
-      return [
-        { url: "https://placehold.co/160x120/2b1a3a/e8a4c9?text=:3", caption: "nyaa" },
-        { url: "https://placehold.co/160x120/2b1a3a/c4a3d4?text=paws", caption: "beans" }
-      ];
+      return DEFAULT_GIFS;
     }
 
     function renderGifPins() {
       const grid = document.getElementById("gif-grid");
-      const pins = getGifPins();
-      grid.innerHTML = pins.map((p, idx) => `
-        <div class="polaroid" style="transform: rotate(${((idx % 3) - 1) * 2}deg)">
-          <img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.caption || "pin")}" class="h-24 w-full rounded-sm object-cover" onerror="this.src='https://placehold.co/160x120/2b1a3a/e8a4c9?text=pin'" />
-          <div class="mt-1.5 truncate text-center font-retro text-sm text-[#e8a4c9]">${escapeHtml(p.caption || "")}</div>
-        </div>
-      `).join("");
+      if (!grid) return;
+      const pins = loadGifPins();
+      grid.innerHTML = pins.map((p) => {
+        const src = normalizeGifUrl(p.url);
+        const caption = escapeHtml(p.caption || "");
+        const isVideo = /\.mp4(\?|#|$)/i.test(src);
+        const media = isVideo
+          ? `<video src="${escapeHtml(src)}" autoplay loop muted playsinline class="h-20 w-full rounded-sm object-cover"></video>`
+          : `<img src="${escapeHtml(src)}" alt="${caption || "gif"}" class="h-20 w-full rounded-sm object-cover" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
+        return `
+          <div class="polaroid" style="transform: rotate(${escapeHtml(p.rot || "0deg")});">
+            ${media}
+            <div class="mt-1.5 truncate text-center font-retro text-sm text-[#e8a4c9]">${caption}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function addGifPin() {
-      const url = document.getElementById("gif-url-input").value.trim();
-      const caption = document.getElementById("gif-caption-input").value.trim() || ":3";
+      const url = (document.getElementById("gif-url-input")?.value || "").trim();
+      const caption = (document.getElementById("gif-caption-input")?.value || "").trim() || ":3";
       if (!url) return;
-      const pins = getGifPins();
-      pins.unshift({ url, caption });
-      localStorage.setItem(GIF_PINS_KEY, JSON.stringify(pins));
-      document.getElementById("gif-url-input").value = "";
-      document.getElementById("gif-caption-input").value = "";
-      toggleModal("gif-modal", false);
+      const pins = loadGifPins();
+      pins.unshift({ url: normalizeGifUrl(url), caption, rot: `${(Math.random() * 6 - 3).toFixed(1)}deg` });
+      localStorage.setItem(GIF_PINS_KEY, JSON.stringify(pins.slice(0, 12)));
       renderGifPins();
-      showToast("pinned!");
+      toggleModal("gif-modal", false);
+      showToast("pinned! :3");
     }
 
-    function getLocalComments() {
-      try {
-        return JSON.parse(localStorage.getItem(SITE_COMMENTS_KEY) || "[]");
-      } catch {
-        return [];
-      }
+    function loadSiteComments() {
+      try { return JSON.parse(localStorage.getItem(SITE_COMMENTS_KEY) || "[]"); }
+      catch { return []; }
     }
 
     function renderComments() {
-      const local = getLocalComments().map(c => ({ ...c, isLocal: true }));
-      const steam = latestSteamComments.map(c => ({ ...c, isLocal: false }));
-      const combined = [...local, ...steam];
       const list = document.getElementById("comment-list");
-      const drawer = document.getElementById("comment-log-drawer");
-      document.getElementById("log-count").textContent = String(combined.length);
+      const logDrawer = document.getElementById("comment-log-drawer");
+      const logCount = document.getElementById("log-count");
+      const localComments = loadSiteComments();
+      const combined = [...localComments, ...latestSteamComments];
 
-      list.innerHTML = combined.length
-        ? combined.map(c => {
-            const avatarSrc = c.avatar || c.avatarUrl || FALLBACK_AVATAR_SVG;
-            return `
-              <div class="lace-box flex items-start gap-2.5 p-2.5 text-xs">
-                <img
-                  src="${escapeHtml(avatarSrc)}"
-                  alt="${escapeHtml(c.author || "Steam User")}"
-                  class="h-9 w-9 shrink-0 rounded-sm border border-[#a875c4] bg-[#140b1c] object-cover"
-                  onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'"
-                />
+      if (logCount) logCount.textContent = String(combined.length);
+      if (list) {
+        list.innerHTML = combined.length
+          ? combined.map((c) => `
+              <div class="flex items-start gap-2.5 rounded border border-[#5e3875] bg-[#180e22] p-2.5 text-xs">
+                <img src="${escapeHtml(c.avatar || FALLBACK_AVATAR_SVG)}" alt="" class="h-8 w-8 shrink-0 rounded border border-[#a875c4] object-cover" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2 font-bold text-[#e8a4c9]">
-                    <span class="truncate">${escapeHtml(c.author || "Steam User")}</span>
-                    <span class="shrink-0 font-retro text-sm text-[#9c78b0]">${escapeHtml(c.time || (c.isLocal ? "guestbook" : "Steam"))}</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="truncate text-[#e8a4c9]">${escapeHtml(c.author || "Steam User")}</strong>
+                    <span class="font-retro text-sm text-[#9c78b0]">${escapeHtml(c.time || "")}</span>
                   </div>
-                  <p class="mt-1 break-words text-[#f3e6f7]">${escapeHtml(c.text || "")}</p>
+                  <p class="mt-0.5 break-words text-[#f3e6f7]">${escapeHtml(c.text || "")}</p>
                 </div>
               </div>
-            `;
-          }).join("")
-        : `<div class="font-retro text-base text-[#9c78b0]">no comments yet :3</div>`;
-
-      drawer.innerHTML = combined.map(c => `<div>[${escapeHtml(c.time || "Steam")}] ${escapeHtml(c.author)}: ${escapeHtml(c.text)}</div>`).join("");
+            `).join("")
+          : `<div class="font-retro text-base text-[#9c78b0]">no comments yet :3</div>`;
+      }
+      if (logDrawer) {
+        logDrawer.innerHTML = combined.map((c) => `<div>[${escapeHtml(c.time || "Steam")}] <b>${escapeHtml(c.author || "User")}:</b> ${escapeHtml(c.text || "")}</div>`).join("");
+      }
     }
 
     function toggleLogDrawer() {
-      document.getElementById("comment-log-drawer").classList.toggle("hidden");
+      document.getElementById("comment-log-drawer")?.classList.toggle("hidden");
     }
 
-    document.getElementById("comment-form").addEventListener("submit", (e) => {
+    document.getElementById("comment-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const author = document.getElementById("comment-author").value.trim() || "anon :3";
-      const text = document.getElementById("comment-text").value.trim();
+      const author = (document.getElementById("comment-author")?.value || "").trim() || "anon paw";
+      const text = (document.getElementById("comment-text")?.value || "").trim();
       if (!text) return;
-      const items = getLocalComments();
-      items.unshift({ author, text, time: "just now" });
+      const items = loadSiteComments();
+      items.unshift({
+        id: `local_${Date.now()}`,
+        author,
+        text,
+        time: "just now",
+        avatar: FALLBACK_AVATAR_SVG
+      });
       localStorage.setItem(SITE_COMMENTS_KEY, JSON.stringify(items));
       document.getElementById("comment-text").value = "";
       renderComments();
-      showToast("posted!");
+      showToast("posted! :3");
     });
 
     function renderGames() {
-      const q = (document.getElementById("game-search").value || "").trim().toLowerCase();
-      const sort = document.getElementById("game-sort").value;
+      const q = (document.getElementById("game-search")?.value || "").trim().toLowerCase();
+      const sort = document.getElementById("game-sort")?.value || "forever";
+      let filtered = allGamesCache.filter((g) => !q || String(g.name || "").toLowerCase().includes(q));
 
-      let filtered = allGamesCache.filter(g => getGameDisplayName(g).toLowerCase().includes(q));
-      if (sort === "2weeks") {
-        filtered.sort((a, b) => (b.playtime_2weeks || 0) - (a.playtime_2weeks || 0));
-      } else if (sort === "name") {
-        filtered.sort((a, b) => getGameDisplayName(a).localeCompare(getGameDisplayName(b)));
-      } else {
-        filtered.sort((a, b) => (b.playtime_forever || 0) - (a.playtime_forever || 0));
-      }
+      if (sort === "2weeks") filtered.sort((a, b) => (b.playtime_2weeks || 0) - (a.playtime_2weeks || 0));
+      else if (sort === "name") filtered.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+      else filtered.sort((a, b) => (b.playtime_forever || 0) - (a.playtime_forever || 0));
 
       const totalPages = Math.max(1, Math.ceil(filtered.length / GAMES_PER_PAGE));
       if (steamPage >= totalPages) steamPage = 0;
       const slice = filtered.slice(steamPage * GAMES_PER_PAGE, (steamPage + 1) * GAMES_PER_PAGE);
 
-      document.getElementById("paw-page-label").textContent = `${steamPage + 1} / ${totalPages}`;
-      document.getElementById("all-games-list").innerHTML = slice.map(g => {
-        const hrs = ((g.playtime_forever || 0) / 60).toFixed(1);
-        const recent = ((g.playtime_2weeks || 0) / 60).toFixed(1);
-        const iconUrl = getGameIconUrl(g);
-        const fallbackUrl = g?.appid
-          ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`
-          : FALLBACK_AVATAR_SVG;
-        return `
-          <div class="flex items-center justify-between gap-2 rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-1.5 text-xs">
-            <div class="flex min-w-0 items-center gap-2">
-              <img
-                src="${escapeHtml(iconUrl)}"
-                alt="${escapeHtml(getGameDisplayName(g))}"
-                class="h-6 w-6 shrink-0 rounded-sm border border-[#5e3875] bg-[#140b1c] object-cover"
-                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(fallbackUrl)}';}else{this.src='${FALLBACK_AVATAR_SVG}';}"
-              />
-              <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(getGameDisplayName(g))}</span>
+      const list = document.getElementById("all-games-list");
+      const label = document.getElementById("paw-page-label");
+      if (label) label.textContent = `${steamPage + 1} / ${totalPages}`;
+      if (list) {
+        list.innerHTML = slice.map((g) => {
+          const hrs = ((Number(g.playtime_forever) || 0) / 60).toFixed(1);
+          return `
+            <div class="flex items-center justify-between rounded border border-[#5e3875] bg-[#180e22] px-2.5 py-1.5 text-xs">
+              <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(g.name)}</span>
+              <span class="ml-2 shrink-0 font-retro text-base text-[#e8a4c9]">${hrs}h</span>
             </div>
-            <span class="shrink-0 font-retro text-sm text-[#e8a4c9]">${hrs}h${Number(recent) > 0 ? ` (${recent}h 2w)` : ""}</span>
-          </div>
-        `;
-      }).join("") || `<div class="font-retro text-sm text-[#9c78b0]">no games found</div>`;
-    }
-
-    document.getElementById("paw-prev-btn").addEventListener("click", () => {
-      const totalPages = Math.max(1, Math.ceil(allGamesCache.length / GAMES_PER_PAGE));
-      steamPage = (steamPage - 1 + totalPages) % totalPages;
-      renderGames();
-    });
-    document.getElementById("paw-next-btn").addEventListener("click", () => {
-      const totalPages = Math.max(1, Math.ceil(allGamesCache.length / GAMES_PER_PAGE));
-      steamPage = (steamPage + 1) % totalPages;
-      renderGames();
-    });
-    document.getElementById("game-search").addEventListener("input", () => { steamPage = 0; renderGames(); });
-    document.getElementById("game-sort").addEventListener("change", () => { steamPage = 0; renderGames(); });
-
-    function applySteamPayload(data) {
-      const img = document.getElementById("profile-avatar-img");
-      const avatarUrl =
-        data?.avatarFull ||
-        data?.avatarfull ||
-        data?.playerSummary?.avatarfull ||
-        data?.avatarMedium ||
-        data?.avatarmedium ||
-        data?.avatar;
-
-      if (img && avatarUrl) {
-        img.src = avatarUrl;
-      }
-
-      if (data?.personaName) {
-        document.getElementById("steam-persona-name").textContent = data.personaName;
-        document.title = `${data.personaName} — Steam Community Profile`;
-      }
-
-      const state = data?.personaState ?? data?.playerSummary?.personastate;
-      if (state !== undefined && state !== null) {
-        document.getElementById("steam-status-text").textContent = `Currently ${PERSONA_LABELS[state] || "Online"}`;
-      }
-
-      const gameNow = data?.gameExtraInfo || data?.playerSummary?.gameextrainfo;
-      document.getElementById("steam-game-text").textContent = gameNow ? `Playing ${gameNow}` : "chilling / idle";
-
-      const games = Array.isArray(data?.games) ? data.games : [];
-      if (games.length) {
-        allGamesCache = games;
-        const totalMins = games.reduce((sum, g) => sum + (g.playtime_forever || 0), 0);
-        const recentMins = games.reduce((sum, g) => sum + (g.playtime_2weeks || 0), 0);
-        document.getElementById("stat-game-count").textContent = String(games.length);
-        document.getElementById("stat-total-hours").textContent = `${(totalMins / 60).toFixed(1)}h`;
-        document.getElementById("library-summary").textContent = `${games.length} games • ${(totalMins / 60).toFixed(1)}h total`;
-        document.getElementById("recent-activity-hours").textContent = `${(recentMins / 60).toFixed(1)}h past 2 wks`;
-
-        const tf2 = games.find(g => Number(g.appid) === 440) || data?.playtime;
-        if (tf2 && typeof tf2.playtime_forever === "number") {
-          document.getElementById("showcase-hours").textContent = String(Math.round(tf2.playtime_forever / 60));
-        }
-
-        const recentGames = games
-          .filter(g => (g.playtime_2weeks || 0) > 0)
-          .sort((a, b) => (b.playtime_2weeks || 0) - (a.playtime_2weeks || 0))
-          .slice(0, 4);
-
-        document.getElementById("recent-activity-list").innerHTML = recentGames.length
-          ? recentGames.map(g => {
-              const iconUrl = getGameIconUrl(g);
-              const fallbackUrl = g?.appid
-                ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`
-                : FALLBACK_AVATAR_SVG;
-              return `
-                <div class="flex items-center justify-between gap-2 py-2 text-xs">
-                  <div class="flex min-w-0 items-center gap-2">
-                    <img
-                      src="${escapeHtml(iconUrl)}"
-                      alt="${escapeHtml(getGameDisplayName(g))}"
-                      class="h-6 w-6 shrink-0 rounded-sm border border-[#5e3875] bg-[#140b1c] object-cover"
-                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(fallbackUrl)}';}else{this.src='${FALLBACK_AVATAR_SVG}';}"
-                    />
-                    <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(getGameDisplayName(g))}</span>
-                  </div>
-                  <span class="shrink-0 font-retro text-sm text-[#e8a4c9]">${((g.playtime_2weeks || 0) / 60).toFixed(1)}h</span>
-                </div>
-              `;
-            }).join("")
-          : `<div class="py-2 font-retro text-sm text-[#9c78b0]">no recent activity</div>`;
-
-        renderGames();
-      }
-
-      if (Array.isArray(data?.steamComments)) {
-        latestSteamComments = data.steamComments;
-        renderComments();
+          `;
+        }).join("");
       }
     }
+
+    document.getElementById("paw-prev-btn")?.addEventListener("click", () => { steamPage = Math.max(0, steamPage - 1); renderGames(); });
+    document.getElementById("paw-next-btn")?.addEventListener("click", () => { steamPage += 1; renderGames(); });
+    document.getElementById("game-search")?.addEventListener("input", () => { steamPage = 0; renderGames(); });
+    document.getElementById("game-sort")?.addEventListener("change", () => { steamPage = 0; renderGames(); });
 
     async function syncSteamData() {
       try {
-        const res = await fetch(`${WORKER_URL}/?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(`${WORKER_URL.replace(/\/$/, "")}/?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
         const data = await res.json();
-        applySteamPayload(data);
+
+        const avatar = data.avatarFull || data.avatarfull || data.avatarMedium || data.avatarmedium || data.avatar;
+        const avatarImg = document.getElementById("profile-avatar-img");
+        if (avatar && avatarImg) avatarImg.src = avatar;
+
+        const nameEl = document.getElementById("steam-persona-name");
+        if (nameEl && data.personaName) nameEl.textContent = data.personaName;
+
+        const stateCode = Number(data.personaState ?? 0);
+        const statusEl = document.getElementById("steam-status-text");
+        const gameEl = document.getElementById("steam-game-text");
+        if (statusEl) statusEl.textContent = PERSONA_LABELS[stateCode] || "Online";
+        if (gameEl) gameEl.textContent = data.gameExtraInfo ? `Playing ${data.gameExtraInfo}` : "idle in lobby";
+
+        const games = Array.isArray(data.games) ? data.games : [];
+        allGamesCache = games;
+
+        const totalMins = typeof data.playtime === "number"
+          ? data.playtime
+          : games.reduce((sum, g) => sum + (Number(g.playtime_forever) || 0), 0);
+        const twoWeekMins = games.reduce((sum, g) => sum + (Number(g.playtime_2weeks) || 0), 0);
+
+        const countEl = document.getElementById("stat-game-count");
+        const hoursEl = document.getElementById("stat-total-hours");
+        const summaryEl = document.getElementById("library-summary");
+        const recentHrsEl = document.getElementById("recent-activity-hours");
+        const recentList = document.getElementById("recent-activity-list");
+
+        if (countEl) countEl.textContent = String(games.length);
+        if (hoursEl) hoursEl.textContent = `${(totalMins / 60).toFixed(1)}h`;
+        if (summaryEl) summaryEl.textContent = `${games.length} games · ${(totalMins / 60).toFixed(0)}h total`;
+        if (recentHrsEl) recentHrsEl.textContent = `${(twoWeekMins / 60).toFixed(1)}h past 2 wks`;
+
+        const tf2 = games.find((g) => Number(g.appid) === 440);
+        const tf2HoursEl = document.getElementById("showcase-hours");
+        if (tf2 && tf2HoursEl) tf2HoursEl.textContent = String(Math.round((Number(tf2.playtime_forever) || 0) / 60));
+
+        const recent = games
+          .filter((g) => Number(g.playtime_2weeks) > 0)
+          .sort((a, b) => (b.playtime_2weeks || 0) - (a.playtime_2weeks || 0))
+          .slice(0, 4);
+        if (recentList) {
+          recentList.innerHTML = recent.map((g) => `
+            <div class="flex items-center justify-between py-2 text-xs">
+              <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(g.name)}</span>
+              <span class="font-retro text-sm text-[#e8a4c9]">${((g.playtime_2weeks || 0) / 60).toFixed(1)}h</span>
+            </div>
+          `).join("") || `<div class="py-2 font-retro text-sm text-[#9c78b0]">no 2-week activity</div>`;
+        }
+
+        if (Array.isArray(data.steamComments)) {
+          latestSteamComments = data.steamComments;
+          renderComments();
+        }
+        renderGames();
       } catch (err) {
-        console.warn("Steam sync failed:", err);
-        document.getElementById("steam-game-text").textContent = "worker offline";
+        console.error("Steam sync failed:", err);
       }
+    }
+
+    function saveWorkerConfig() {
+      const val = (document.getElementById("cfg-worker-url")?.value || "").trim();
+      if (val) {
+        WORKER_URL = val;
+        localStorage.setItem("paw_worker_url", WORKER_URL);
+      }
+      toggleModal("avatar-modal", false);
+      syncSteamData();
+      showToast("worker saved! :3");
     }
 
     renderGifPins();
