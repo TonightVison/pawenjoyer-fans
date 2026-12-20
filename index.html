@@ -443,6 +443,9 @@
             <button type="button" onclick="toggleModal('about-modal', true)" class="y2k-btn mt-1 px-2.5 py-1 font-pixel text-[9px]">
               about me :3
             </button>
+            <button type="button" onclick="toggleModal('avatar-modal', true)" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+              worker cfg
+            </button>
           </div>
         </div>
       </div>
@@ -550,7 +553,10 @@
         <section id="gif-wall" class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">GIF &amp; Stamp Wall :3</h2>
-            <span class="font-retro text-sm text-[#c4a3d4]">click to full screen</span>
+            <div class="flex items-center gap-2">
+              <span class="font-retro text-sm text-[#c4a3d4]">click to full screen</span>
+              <button type="button" onclick="toggleModal('gif-modal', true)" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">+ pin</button>
+            </div>
           </div>
           <div class="sock-stripe"></div>
           <div class="p-4">
@@ -561,6 +567,9 @@
         <section class="y2k-box overflow-hidden">
           <div class="y2k-header flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-pixel text-xs tracking-wide">Guestbook &amp; Comments</h2>
+            <button type="button" onclick="toggleLogDrawer()" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">
+              log (<span id="log-count">0</span>)
+            </button>
           </div>
           <div class="lace-ruffle"></div>
           <div class="p-4">
@@ -746,12 +755,6 @@
         target,
         page: window.location.href
       });
-      try {
-        if (navigator.sendBeacon) {
-          const blob = new Blob([payload], { type: "application/json" });
-          if (navigator.sendBeacon(endpoint, blob)) return;
-        }
-      } catch {}
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -804,6 +807,11 @@
       }
       el.classList.toggle("hidden", !open);
       el.classList.toggle("flex", open);
+    }
+
+    function toggleLogDrawer() {
+      const drawer = document.getElementById("comment-log-drawer");
+      if (drawer) drawer.classList.toggle("hidden");
     }
 
     function openNsfwPrompt() {
@@ -1100,9 +1108,11 @@
         const games = Array.isArray(data.games) ? data.games : [];
         allGamesCache = games;
 
-        const totalMins = typeof data.playtime === "number"
-          ? data.playtime
-          : games.reduce((sum, g) => sum + (Number(g.playtime_forever) || 0), 0);
+        const totalMins = typeof data.playtimeTotalMinutes === "number"
+          ? data.playtimeTotalMinutes
+          : (typeof data.playtime === "number"
+            ? data.playtime
+            : games.reduce((sum, g) => sum + (Number(g.playtime_forever) || 0), 0));
         const twoWeekMins = games.reduce((sum, g) => sum + (Number(g.playtime_2weeks) || 0), 0);
 
         const countEl = document.getElementById("stat-game-count");
