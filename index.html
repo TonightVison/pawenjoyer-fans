@@ -212,7 +212,7 @@
     .polaroid {
       background: #2b1a3a;
       border: 1px solid var(--lavender);
-      padding: 6px 6px 10px 6px;
+      padding: 5px 5px 7px 5px;
       box-shadow: 3px 3px 0px rgba(8, 3, 14, 0.6);
       position: relative;
       transition: transform 0.15s ease, border-color 0.15s ease;
@@ -227,11 +227,11 @@
     .polaroid::before {
       content: "";
       position: absolute;
-      top: -7px;
+      top: -6px;
       left: 50%;
       transform: translateX(-50%) rotate(-2deg);
-      width: 42px;
-      height: 11px;
+      width: 34px;
+      height: 9px;
       background: rgba(232, 164, 201, 0.42);
       border: 1px solid rgba(168, 117, 196, 0.6);
     }
@@ -461,7 +461,7 @@
               <img
                 src="team fortress 2.jpg"
                 alt="Team Fortress 2"
-                class="h-24 w-full shrink-0 rounded border border-[#a875c4] object-cover sm:w-52"
+                class="h-20 w-full shrink-0 rounded border border-[#a875c4] object-cover sm:w-40"
                 onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg'"
               />
               <div class="flex-1">
@@ -492,19 +492,19 @@
               <div class="mb-2 font-pixel text-[9px] text-[#a875c4]">ALSO IN MY ROTATION :3</div>
               <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="team fortress 2.jpg" alt="TF2" class="h-12 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg'" />
+                  <img src="team fortress 2.jpg" alt="TF2" class="h-11 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg'" />
                   <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">TF2</div>
                 </div>
                 <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="Terraria.png" alt="Terraria" class="h-12 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg'" />
+                  <img src="Terraria.png" alt="Terraria" class="h-11 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg'" />
                   <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">Terraria</div>
                 </div>
                 <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="cs2.png" alt="CS2" class="h-12 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg'" />
+                  <img src="cs2.png" alt="CS2" class="h-11 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg'" />
                   <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">CS2</div>
                 </div>
                 <div class="overflow-hidden rounded border border-[#5e3875] bg-[#180e22]">
-                  <img src="lfd2.png" alt="L4D2" class="h-12 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg'" />
+                  <img src="lfd2.png" alt="L4D2" class="h-11 w-full object-cover" onerror="this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg'" />
                   <div class="truncate px-1.5 py-0.5 text-center font-retro text-xs text-[#e5d1ee]">L4D2</div>
                 </div>
               </div>
@@ -519,7 +519,7 @@
           </div>
           <div class="sock-stripe"></div>
           <div class="p-4">
-            <div id="gif-grid" class="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-3 lg:grid-cols-5"></div>
+            <div id="gif-grid" class="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3"></div>
           </div>
         </section>
 
@@ -606,12 +606,12 @@
 
   <!-- Fullscreen Lightbox Modal -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)closeLightbox()">
-    <div class="y2k-box max-h-[92vh] w-full max-w-3xl overflow-hidden">
+    <div class="y2k-box max-h-[90vh] w-full max-w-xl overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
         <span id="lightbox-caption" class="font-pixel text-xs">preview :3</span>
         <button type="button" onclick="closeLightbox()" class="font-pixel text-xs">X</button>
       </div>
-      <div id="lightbox-body" class="flex max-h-[82vh] items-center justify-center bg-[#120b18] p-3"></div>
+      <div id="lightbox-body" class="flex max-h-[80vh] items-center justify-center bg-[#120b18] p-3"></div>
     </div>
   </div>
 
@@ -677,7 +677,7 @@
   <script>
     const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
     const SITE_COMMENTS_KEY = "paw_site_comments_v1";
-    const GIF_PINS_KEY = "paw_gif_pins_v4";
+    const GIF_PINS_KEY = "paw_gif_pins_v5";
     const GIF_FOLDER = "./";
     let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
     let pawTrailEnabled = true;
@@ -702,11 +702,9 @@
     };
 
     const DEFAULT_GIFS = [
-      { url: `${GIF_FOLDER}ssstwitter.com_1797736151213.gif`, caption: "clip :3", rot: "-2deg" },
       { url: `${GIF_FOLDER}gayeyes.gif`, caption: "gay eyes", rot: "2deg" },
       { url: `${GIF_FOLDER}goon.mp4`, caption: "goon loop", rot: "-1.5deg" },
-      { url: `${GIF_FOLDER}gay.gif`, caption: "gay >w<", rot: "2.5deg" },
-      { url: `${GIF_FOLDER}ssstwitter.com_1797736151213.mp4`, caption: "new clip >w<", rot: "-1deg" }
+      { url: `${GIF_FOLDER}gay.gif`, caption: "gay >w<", rot: "2deg" }
     ];
 
     function showToast(msg) {
@@ -741,8 +739,8 @@
       if (!modal || !body) return;
       if (label) label.textContent = caption || "preview :3";
       body.innerHTML = isVideo
-        ? `<video src="${escapeHtml(src)}" autoplay loop controls playsinline class="max-h-[76vh] w-auto max-w-full rounded"></video>`
-        : `<img src="${escapeHtml(src)}" alt="${escapeHtml(caption || "preview")}" class="max-h-[76vh] w-auto max-w-full rounded object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
+        ? `<video src="${escapeHtml(src)}" autoplay loop controls playsinline class="max-h-[65vh] w-auto max-w-full rounded"></video>`
+        : `<img src="${escapeHtml(src)}" alt="${escapeHtml(caption || "preview")}" class="max-h-[65vh] w-auto max-w-full rounded object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
@@ -823,12 +821,12 @@
         const caption = escapeHtml(p.caption || "");
         const isVideo = /\.mp4(\?|#|$)/i.test(src);
         const media = isVideo
-          ? `<video src="${escapeHtml(src)}" autoplay loop muted playsinline preload="metadata" class="h-24 w-full rounded-sm bg-[#140b1c] object-contain"></video>`
-          : `<img src="${escapeHtml(src)}" alt="${caption || "gif"}" class="h-24 w-full rounded-sm bg-[#140b1c] object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
+          ? `<video src="${escapeHtml(src)}" autoplay loop muted playsinline preload="metadata" class="h-20 w-full rounded-sm bg-[#140b1c] object-contain"></video>`
+          : `<img src="${escapeHtml(src)}" alt="${caption || "gif"}" class="h-20 w-full rounded-sm bg-[#140b1c] object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
         return `
           <div class="polaroid" data-pin-idx="${idx}" style="transform: rotate(${escapeHtml(p.rot || "0deg")});">
             ${media}
-            <div class="mt-1.5 truncate text-center font-retro text-sm text-[#e8a4c9]">${caption}</div>
+            <div class="mt-1 truncate text-center font-retro text-xs text-[#e8a4c9]">${caption}</div>
           </div>
         `;
       }).join("");
@@ -953,7 +951,7 @@
           return `
             <div class="flex items-center justify-between gap-2 rounded border border-[#5e3875] bg-[#180e22] px-2 py-1.5 text-xs">
               <div class="flex min-w-0 items-center gap-2">
-                <img src="${thumb}" alt="" class="h-7 w-12 shrink-0 rounded-sm border border-[#5e3875] bg-[#140b1c] object-cover"
+                <img src="${thumb}" alt="" class="h-6 w-10 shrink-0 rounded-sm border border-[#5e3875] bg-[#140b1c] object-cover"
                   onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='${escapeHtml(headerFallback)}';}else{this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';}" />
                 <span class="truncate font-bold text-[#f3e6f7]">${escapeHtml(g.name)}</span>
               </div>
