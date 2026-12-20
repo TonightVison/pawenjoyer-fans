@@ -384,9 +384,9 @@
                 <button type="button" onclick="navigator.clipboard?.writeText('l0_0lmi');showToast('copied discord: l0_0lmi');" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   discord: l0_0lmi
                 </button>
-                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="y2k-btn border-[#e8a4c9] px-2.5 py-1 font-pixel text-[9px] text-[#e8a4c9]">
+                <button type="button" onclick="openNsfwPrompt()" class="y2k-btn border-[#e8a4c9] px-2.5 py-1 font-pixel text-[9px] text-[#e8a4c9]">
                   NSFW
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -607,6 +607,23 @@
     </main>
   </div>
 
+  <!-- NSFW Age Check / Rickroll Modal -->
+  <div id="nsfw-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeNsfwModal()">
+    <div class="y2k-box w-full max-w-lg overflow-hidden">
+      <div class="y2k-header flex items-center justify-between">
+        <span id="nsfw-modal-title" class="font-pixel text-xs">age check :3</span>
+        <button type="button" onclick="closeNsfwModal()" class="font-pixel text-xs">X</button>
+      </div>
+      <div id="nsfw-modal-body" class="p-5 text-center">
+        <p class="font-pixel text-sm text-[#f3e6f7]">Are you over 18?</p>
+        <div class="mt-4 flex justify-center gap-3">
+          <button type="button" onclick="playRickrollInPage()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">Yes</button>
+          <button type="button" onclick="closeNsfwModal()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Fullscreen Lightbox Modal -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)closeLightbox()">
     <div class="y2k-box max-h-[90vh] w-full max-w-xl overflow-hidden">
@@ -682,6 +699,7 @@
     const SITE_COMMENTS_KEY = "paw_site_comments_v1";
     const GIF_PINS_KEY = "paw_gif_pins_v5";
     const GIF_FOLDER = "./";
+    const RICKROLL_MP4 = "./rickroll.mp4";
     let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
     let pawTrailEnabled = true;
     let allGamesCache = [];
@@ -735,6 +753,44 @@
       el.classList.toggle("flex", open);
     }
 
+    function openNsfwPrompt() {
+      const modal = document.getElementById("nsfw-modal");
+      const title = document.getElementById("nsfw-modal-title");
+      const body = document.getElementById("nsfw-modal-body");
+      if (!modal || !body) return;
+      if (title) title.textContent = "age check :3";
+      body.innerHTML = `
+        <p class="font-pixel text-sm text-[#f3e6f7]">Are you over 18?</p>
+        <div class="mt-4 flex justify-center gap-3">
+          <button type="button" onclick="playRickrollInPage()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">Yes</button>
+          <button type="button" onclick="closeNsfwModal()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">No</button>
+        </div>
+      `;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function playRickrollInPage() {
+      const title = document.getElementById("nsfw-modal-title");
+      const body = document.getElementById("nsfw-modal-body");
+      if (title) title.textContent = "gotcha >w<";
+      if (body) {
+        body.innerHTML = `
+          <video src="${RICKROLL_MP4}" autoplay loop controls playsinline class="max-h-[65vh] w-full rounded bg-[#120b18]"></video>
+        `;
+      }
+    }
+
+    function closeNsfwModal() {
+      const modal = document.getElementById("nsfw-modal");
+      const body = document.getElementById("nsfw-modal-body");
+      if (body) body.innerHTML = "";
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
     function openLightbox(src, caption, isVideo) {
       const modal = document.getElementById("lightbox-modal");
       const body = document.getElementById("lightbox-body");
@@ -780,6 +836,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeLightbox();
+        closeNsfwModal();
         ["about-modal", "avatar-modal", "gif-modal"].forEach((id) => toggleModal(id, false));
       }
     });
