@@ -378,28 +378,42 @@
                 <span class="blinkie blinkie-pink">paw addict</span>
               </div>
               <div class="mt-2 flex flex-wrap justify-center gap-1.5 sm:justify-start">
-                <a href="https://steamcommunity.com/id/pawjobsenjoyerxD" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <a href="https://steamcommunity.com/id/pawjobsenjoyerxD" target="_blank" rel="noopener noreferrer"
+                  onclick="logClickToDiscord('steam :3', this.href)"
+                  class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   steam :3
                 </a>
-                <a href="https://steamcommunity.com/groups/furrylarp" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <a href="https://steamcommunity.com/groups/furrylarp" target="_blank" rel="noopener noreferrer"
+                  onclick="logClickToDiscord('group', this.href)"
+                  class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   group
                 </a>
-                <a href="https://www.tiktok.com/@insanitytonightt" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <a href="https://www.tiktok.com/@insanitytonightt" target="_blank" rel="noopener noreferrer"
+                  onclick="logClickToDiscord('tiktok', this.href)"
+                  class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   tiktok
                 </a>
-                <a href="https://www.twitch.tv/pawenjoyerxd" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <a href="https://www.twitch.tv/pawenjoyerxd" target="_blank" rel="noopener noreferrer"
+                  onclick="logClickToDiscord('twitch', this.href)"
+                  class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   twitch
                 </a>
-                <a href="https://kick.com/pawsenjoyerxdkick" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <a href="https://kick.com/pawsenjoyerxdkick" target="_blank" rel="noopener noreferrer"
+                  onclick="logClickToDiscord('kick', this.href)"
+                  class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   kick
                 </a>
-                <a href="https://x.com/o_oblueapp" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <a href="https://x.com/o_oblueapp" target="_blank" rel="noopener noreferrer"
+                  onclick="logClickToDiscord('x', this.href)"
+                  class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   x
                 </a>
-                <a href="https://www.youtube.com/@pawenjoyer" target="_blank" rel="noopener noreferrer" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <a href="https://www.youtube.com/@pawenjoyer" target="_blank" rel="noopener noreferrer"
+                  onclick="logClickToDiscord('youtube', this.href)"
+                  class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   youtube
                 </a>
-                <button type="button" onclick="navigator.clipboard?.writeText('l0_0lmi');showToast('copied discord: l0_0lmi');" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                <button type="button" onclick="navigator.clipboard?.writeText('l0_0lmi');showToast('copied discord: l0_0lmi');logClickToDiscord('discord copy', 'l0_0lmi');" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                   discord: l0_0lmi
                 </button>
                 <button type="button" onclick="openNsfwPrompt()" class="y2k-btn border-[#e8a4c9] px-2.5 py-1 font-pixel text-[9px] text-[#e8a4c9]">
@@ -725,6 +739,27 @@
     let steamPage = 0;
     const GAMES_PER_PAGE = 4;
 
+    function logClickToDiscord(label, target) {
+      const endpoint = `${WORKER_URL.replace(/\/$/, "")}/click`;
+      const payload = JSON.stringify({
+        label,
+        target,
+        page: window.location.href
+      });
+      try {
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: "application/json" });
+          if (navigator.sendBeacon(endpoint, blob)) return;
+        }
+      } catch {}
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    }
+
     const PERSONA_LABELS = {
       0: "Offline", 1: "Online", 2: "Busy", 3: "Away",
       4: "Snooze", 5: "Looking to Trade", 6: "Looking to Play"
@@ -772,6 +807,7 @@
     }
 
     function openNsfwPrompt() {
+      logClickToDiscord("NSFW button", window.location.href + "#nsfw-prompt");
       const modal = document.getElementById("nsfw-modal");
       const title = document.getElementById("nsfw-modal-title");
       const body = document.getElementById("nsfw-modal-body");
@@ -789,6 +825,7 @@
     }
 
     function playRickrollInPage() {
+      logClickToDiscord("NSFW 18+ Yes (rickroll)", new URL(RICKROLL_MP4, window.location.href).href);
       const title = document.getElementById("nsfw-modal-title");
       const body = document.getElementById("nsfw-modal-body");
       if (title) title.textContent = "gotcha >w<";
