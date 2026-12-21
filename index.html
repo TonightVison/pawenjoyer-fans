@@ -194,7 +194,7 @@
       text-shadow: 0 0 3px rgba(255,255,255,0.8);
     }
     .blinkie-femboy {
-      background: linear-gradient(180deg, #c980aa 0% 20%, #e3bdd3 20% 40%, #efe6f2 40% 60%, #86b3d4 60% 80%, #c980aa 80% 100%);
+      background: linear-gradient(180deg, #c980aa 0% 20%, #e3bdd3 20% 40%, #efe6f2 40% 60%, #86b3d4 60% 80%, #c980aa 100%);
       color: #210d2e;
       text-shadow: 0 0 2px rgba(255,255,255,0.7);
     }
@@ -440,9 +440,14 @@
               </div>
             </div>
             <div class="font-retro text-sm text-[#9c78b0]">steam_id: pawjobsenjoyerxD</div>
-            <button type="button" onclick="toggleModal('about-modal', true)" class="y2k-btn mt-1 px-2.5 py-1 font-pixel text-[9px]">
-              about me :3
-            </button>
+            <div class="mt-1 flex flex-wrap items-center justify-center gap-1.5 sm:justify-end">
+              <button type="button" onclick="toggleModal('about-modal', true)" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+                about me :3
+              </button>
+              <button type="button" onclick="toggleModal('sona-modal', true)" class="y2k-btn border-[#e8a4c9] px-2.5 py-1 font-pixel text-[9px] text-[#e8a4c9]">
+                my sona :3
+              </button>
+            </div>
             <button type="button" onclick="toggleModal('avatar-modal', true)" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
               worker cfg
             </button>
@@ -684,18 +689,64 @@
         <button type="button" onclick="toggleModal('about-modal', false)" class="font-pixel text-xs">X</button>
       </div>
       <div class="space-y-3 p-4 text-xs leading-relaxed text-[#f3e6f7]">
-        <p class="font-extrabold text-[#e8a4c9]">hiya, i'm paw ^w^</p>
+        <p class="font-extrabold text-[#e8a4c9]">hiya, i'm loomie ^w^</p>
         <p>
-          20, furry, and usually spending my time in <strong class="text-[#e8a4c9]">IT administration</strong>—keeping servers, scripts, and networks from catching fire before logging off to play games.
+          20 and currently studying <strong class="text-[#e8a4c9]">IT Administration</strong>—mostly trying to survive labs, drink way too much caffeine, and convince myself that "turning it off and on again" counts as a real skill.
         </p>
         <p>
-          My fursona is a <strong class="text-[#e8a4c9]">deer</strong> (soft ears, cozy vibes, easily distracted by paws and late-night lobbies). When I'm not fixing configs, I'm rotating through TF2, CS2, L4D2, VRChat, and Minecraft.
+          When I'm not busy pretending to be a responsible student, I'm probably eating noodles for dinner, getting way too loud in late-night TF2/CS2 lobbies, or haunting VRChat with questionable humor &gt;w&lt;
         </p>
         <div class="lace-box p-2.5 font-retro text-base text-[#c4a3d4]">
           <div><span class="text-[#e8a4c9]">age:</span> 20</div>
-          <div><span class="text-[#e8a4c9]">sona:</span> deer</div>
-          <div><span class="text-[#e8a4c9]">day job:</span> IT admin</div>
-          <div><span class="text-[#e8a4c9]">vibe:</span> cozy chaos &gt;w&lt;</div>
+          <div><span class="text-[#e8a4c9]">major:</span> IT Administration</div>
+          <div><span class="text-[#e8a4c9]">fuel:</span> noodles &amp; chaos</div>
+          <div><span class="text-[#e8a4c9]">brain status:</span> 1% signal, 99% sillies :3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fursona Modal -->
+  <div id="sona-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" onclick="if(event.target===this)toggleModal('sona-modal',false)">
+    <div class="y2k-box max-h-[90vh] w-full max-w-xl overflow-y-auto">
+      <div class="y2k-header flex items-center justify-between">
+        <span class="font-pixel text-xs">my fursona :3</span>
+        <button type="button" onclick="toggleModal('sona-modal', false)" class="font-pixel text-xs">X</button>
+      </div>
+      <div class="space-y-4 p-4 text-xs leading-relaxed text-[#f3e6f7]">
+        <div class="lace-box grid grid-cols-2 gap-x-4 gap-y-1 p-3 font-retro text-base text-[#c4a3d4]">
+          <div><span class="text-[#e8a4c9]">species:</span> deer</div>
+          <div><span class="text-[#e8a4c9]">glasses:</span> blue frames</div>
+          <div><span class="text-[#e8a4c9]">outfit:</span> dark button-up</div>
+          <div><span class="text-[#e8a4c9]">vibe:</span> cozy &amp; mischievous &gt;w&lt;</div>
+        </div>
+        <p class="text-[#e8dbf0]">
+          Click any picture below to view it full screen! (The spicy one is blurred so you don't get jumpscared :3)
+        </p>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick="openLightbox('./deer3.jpg', 'deer sona — chill :3', false)" class="polaroid text-left">
+            <img src="./deer3.jpg" alt="deer3" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" />
+            <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">deer3.jpg</div>
+          </button>
+
+          <button type="button" onclick="openLightbox('./deer1 (2).jpg', 'deer sona — wink ^w^', false)" class="polaroid text-left">
+            <img src="./deer1 (2).jpg" alt="deer1" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" />
+            <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">deer1 (2).jpg</div>
+          </button>
+
+          <button type="button" onclick="openLightbox('./video_1.webm', 'deer loop :3', true)" class="polaroid text-left">
+            <video src="./video_1.webm" autoplay loop muted playsinline preload="metadata" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover"></video>
+            <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">video_1.webm</div>
+          </button>
+
+          <button type="button" onclick="openLightbox('./deernsfw.png', 'deer nsfw (18+) :3', false)" class="polaroid relative overflow-hidden text-left">
+            <img src="./deernsfw.png" alt="deernsfw" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover blur-md brightness-50" />
+            <span class="pointer-events-none absolute inset-0 flex items-center justify-center font-pixel text-[10px] text-[#e8a4c9]">
+              NSFW · click
+            </span>
+            <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">deernsfw.png</div>
+          </button>
         </div>
       </div>
     </div>
@@ -900,7 +951,7 @@
       if (e.key === "Escape") {
         closeLightbox();
         closeNsfwModal();
-        ["about-modal", "avatar-modal", "gif-modal"].forEach((id) => toggleModal(id, false));
+        ["about-modal", "sona-modal", "avatar-modal", "gif-modal"].forEach((id) => toggleModal(id, false));
       }
     });
 
@@ -1171,3 +1222,4 @@
   </script>
 </body>
 </html>
+``` >^<<<
