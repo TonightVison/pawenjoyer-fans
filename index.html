@@ -274,7 +274,7 @@
   <div class="thigh-high-strip-left" aria-hidden="true"></div>
   <div class="thigh-high-strip-right" aria-hidden="true"></div>
 
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 rounded border border-[#e8a4c9] bg-[#2a183b] px-4 py-2 font-retro text-lg text-[#f3e6f7] shadow-[3px_3px_0_rgba(8,3,14,0.75)]">
+  <div id="toast" class="fixed bottom-4 right-4 z-[95] hidden items-center gap-2 rounded border border-[#e8a4c9] bg-[#2a183b] px-4 py-2 font-retro text-lg text-[#f3e6f7] shadow-[3px_3px_0_rgba(8,3,14,0.75)]">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="#e8a4c9" aria-hidden="true">
       <ellipse cx="12" cy="15.5" rx="5.5" ry="4.5"/>
       <circle cx="6.2" cy="9.5" r="2.3"/><circle cx="10" cy="6.2" r="2.3"/>
@@ -441,16 +441,13 @@
             </div>
             <div class="font-retro text-sm text-[#9c78b0]">steam_id: pawjobsenjoyerxD</div>
             <div class="mt-1 flex flex-wrap items-center justify-center gap-1.5 sm:justify-end">
-              <button type="button" onclick="toggleModal('about-modal', true)" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
+              <button type="button" onclick="openOverlay('about-modal')" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
                 about me :3
               </button>
-              <button type="button" onclick="toggleModal('sona-modal', true)" class="y2k-btn border-[#e8a4c9] px-2.5 py-1 font-pixel text-[9px] text-[#e8a4c9]">
+              <button type="button" onclick="openOverlay('sona-modal')" class="y2k-btn border-[#e8a4c9] px-2.5 py-1 font-pixel text-[9px] text-[#e8a4c9]">
                 my sona :3
               </button>
             </div>
-            <button type="button" onclick="toggleModal('avatar-modal', true)" class="y2k-btn px-2.5 py-1 font-pixel text-[9px]">
-              worker cfg
-            </button>
           </div>
         </div>
       </div>
@@ -560,7 +557,7 @@
             <h2 class="font-pixel text-xs tracking-wide">GIF &amp; Stamp Wall :3</h2>
             <div class="flex items-center gap-2">
               <span class="font-retro text-sm text-[#c4a3d4]">click to full screen</span>
-              <button type="button" onclick="toggleModal('gif-modal', true)" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">+ pin</button>
+              <button type="button" onclick="openOverlay('gif-modal')" class="y2k-btn px-2 py-0.5 font-pixel text-[9px]">+ pin</button>
             </div>
           </div>
           <div class="sock-stripe"></div>
@@ -653,40 +650,12 @@
     </main>
   </div>
 
-  <!-- NSFW Age Check / Rickroll Modal -->
-  <div id="nsfw-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeNsfwModal()">
-    <div class="y2k-box w-full max-w-lg overflow-hidden">
-      <div class="y2k-header flex items-center justify-between">
-        <span id="nsfw-modal-title" class="font-pixel text-xs">age check :3</span>
-        <button type="button" onclick="closeNsfwModal()" class="font-pixel text-xs">X</button>
-      </div>
-      <div id="nsfw-modal-body" class="p-5 text-center">
-        <p class="font-pixel text-sm text-[#f3e6f7]">Are you over 18?</p>
-        <div class="mt-4 flex justify-center gap-3">
-          <button type="button" onclick="playRickrollInPage()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">Yes</button>
-          <button type="button" onclick="closeNsfwModal()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">No</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Fullscreen Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)closeLightbox()">
-    <div class="y2k-box max-h-[90vh] w-full max-w-xl overflow-hidden">
-      <div class="y2k-header flex items-center justify-between">
-        <span id="lightbox-caption" class="font-pixel text-xs">preview :3</span>
-        <button type="button" onclick="closeLightbox()" class="font-pixel text-xs">X</button>
-      </div>
-      <div id="lightbox-body" class="flex max-h-[80vh] items-center justify-center bg-[#120b18] p-3"></div>
-    </div>
-  </div>
-
   <!-- About Me Modal -->
-  <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" onclick="if(event.target===this)toggleModal('about-modal',false)">
+  <div id="about-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeAllOverlays(true)">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
         <span class="font-pixel text-xs">about me :3</span>
-        <button type="button" onclick="toggleModal('about-modal', false)" class="font-pixel text-xs">X</button>
+        <button type="button" onclick="closeAllOverlays(true)" class="font-pixel text-xs">X</button>
       </div>
       <div class="space-y-3 p-4 text-xs leading-relaxed text-[#f3e6f7]">
         <p class="font-extrabold text-[#e8a4c9]">hiya, i'm loomie ^w^</p>
@@ -707,11 +676,11 @@
   </div>
 
   <!-- Fursona Modal -->
-  <div id="sona-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" onclick="if(event.target===this)toggleModal('sona-modal',false)">
+  <div id="sona-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeAllOverlays(true)">
     <div class="y2k-box max-h-[90vh] w-full max-w-xl overflow-y-auto">
       <div class="y2k-header flex items-center justify-between">
         <span class="font-pixel text-xs">my fursona :3</span>
-        <button type="button" onclick="toggleModal('sona-modal', false)" class="font-pixel text-xs">X</button>
+        <button type="button" onclick="closeAllOverlays(true)" class="font-pixel text-xs">X</button>
       </div>
       <div class="space-y-4 p-4 text-xs leading-relaxed text-[#f3e6f7]">
         <div class="lace-box grid grid-cols-2 gap-x-4 gap-y-1 p-3 font-retro text-base text-[#c4a3d4]">
@@ -726,12 +695,12 @@
 
         <div class="grid grid-cols-2 gap-3">
           <button type="button" onclick="openLightbox('./deer3.jpg', 'deer sona — chill :3', false)" class="polaroid text-left">
-            <img src="./deer3.jpg" alt="deer3" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" />
+            <img src="./deer3.jpg" alt="deer3" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" onerror="this.onerror=null;this.src=FALLBACK_AVATAR_SVG" />
             <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">deer3.jpg</div>
           </button>
 
           <button type="button" onclick="openLightbox('./deer1 (2).jpg', 'deer sona — wink ^w^', false)" class="polaroid text-left">
-            <img src="./deer1 (2).jpg" alt="deer1" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" />
+            <img src="./deer1 (2).jpg" alt="deer1" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" onerror="this.onerror=null;this.src=FALLBACK_AVATAR_SVG" />
             <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">deer1 (2).jpg</div>
           </button>
 
@@ -741,7 +710,8 @@
           </button>
 
           <button type="button" onclick="openLightbox('./deernsfw.png', 'deer nsfw (18+) :3', false)" class="polaroid relative overflow-hidden text-left">
-            <img src="./deernsfw.png" alt="deernsfw" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover blur-md brightness-50" />
+            <img src="./deernsfw.png" alt="deernsfw" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover blur-md brightness-50"
+              onerror="this.classList.remove('blur-md','brightness-50');this.onerror=null;this.src='https://placehold.co/320x180/2a183b/e8a4c9?text=check+deernsfw.png+case';" />
             <span class="pointer-events-none absolute inset-0 flex items-center justify-center font-pixel text-[10px] text-[#e8a4c9]">
               NSFW · click
             </span>
@@ -752,27 +722,12 @@
     </div>
   </div>
 
-  <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" onclick="if(event.target===this)toggleModal('avatar-modal',false)">
-    <div class="y2k-box w-full max-w-md overflow-hidden">
-      <div class="y2k-header flex items-center justify-between">
-        <span class="font-pixel text-xs">Worker Settings</span>
-        <button type="button" onclick="toggleModal('avatar-modal', false)" class="font-pixel text-xs">X</button>
-      </div>
-      <div class="space-y-3 p-4 text-xs">
-        <label class="block font-bold text-[#c4a3d4]">Worker URL</label>
-        <input id="cfg-worker-url" type="text" class="w-full rounded border border-[#a875c4] bg-[#140b1c] px-2.5 py-1.5 text-[#f3e6f7]" />
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="saveWorkerConfig()" class="y2k-btn px-3 py-1 font-pixel text-[10px]">save &amp; sync</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="gif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" onclick="if(event.target===this)toggleModal('gif-modal',false)">
+  <!-- Pin GIF Modal -->
+  <div id="gif-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeAllOverlays(true)">
     <div class="y2k-box w-full max-w-md overflow-hidden">
       <div class="y2k-header flex items-center justify-between">
         <span class="font-pixel text-xs">Pin GIF / Stamp</span>
-        <button type="button" onclick="toggleModal('gif-modal', false)" class="font-pixel text-xs">X</button>
+        <button type="button" onclick="closeAllOverlays(true)" class="font-pixel text-xs">X</button>
       </div>
       <div class="space-y-3 p-4 text-xs">
         <input id="gif-url-input" type="text" placeholder="https://...gif or local filename"
@@ -786,33 +741,42 @@
     </div>
   </div>
 
+  <!-- NSFW Age Check / Rickroll Modal -->
+  <div id="nsfw-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)closeAllOverlays(true)">
+    <div class="y2k-box w-full max-w-lg overflow-hidden">
+      <div class="y2k-header flex items-center justify-between">
+        <span id="nsfw-modal-title" class="font-pixel text-xs">age check :3</span>
+        <button type="button" onclick="closeAllOverlays(true)" class="font-pixel text-xs">X</button>
+      </div>
+      <div id="nsfw-modal-body" class="p-5 text-center"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/90 p-4" onclick="if(event.target===this)closeAllOverlays(true)">
+    <div class="y2k-box max-h-[90vh] w-full max-w-xl overflow-hidden">
+      <div class="y2k-header flex items-center justify-between">
+        <span id="lightbox-caption" class="font-pixel text-xs">preview :3</span>
+        <button type="button" onclick="closeAllOverlays(true)" class="font-pixel text-xs">X</button>
+      </div>
+      <div id="lightbox-body" class="flex max-h-[80vh] items-center justify-center bg-[#120b18] p-3"></div>
+    </div>
+  </div>
+
   <script>
-    const DEFAULT_WORKER = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
+    const WORKER_URL = "https://pawenjoyer-steam.remmyremmmyxd.workers.dev";
     const SITE_COMMENTS_KEY = "paw_site_comments_v1";
     const GIF_PINS_KEY = "paw_gif_pins_v5";
     const GIF_FOLDER = "./";
     const RICKROLL_MP4 = "./rickroll.mp4";
-    let WORKER_URL = localStorage.getItem("paw_worker_url") || DEFAULT_WORKER;
+    const MODAL_IDS = ["about-modal", "sona-modal", "gif-modal", "nsfw-modal", "lightbox-modal"];
+
     let pawTrailEnabled = true;
     let allGamesCache = [];
     let latestSteamComments = [];
     let steamPage = 0;
+    let overlayDepth = 0;
     const GAMES_PER_PAGE = 4;
-
-    function logClickToDiscord(label, target) {
-      const endpoint = `${WORKER_URL.replace(/\/$/, "")}/click`;
-      const payload = JSON.stringify({
-        label,
-        target,
-        page: window.location.href
-      });
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: payload,
-        keepalive: true
-      }).catch(() => {});
-    }
 
     const PERSONA_LABELS = {
       0: "Offline", 1: "Online", 2: "Busy", 3: "Away",
@@ -835,6 +799,61 @@
       { url: `${GIF_FOLDER}gay.gif`, caption: "gay >w<", rot: "2deg" }
     ];
 
+    function hideAllOverlays() {
+      MODAL_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      });
+      const lbBody = document.getElementById("lightbox-body");
+      if (lbBody) lbBody.innerHTML = "";
+      const nsfwBody = document.getElementById("nsfw-modal-body");
+      if (nsfwBody && !document.getElementById("nsfw-modal")?.classList.contains("flex")) {
+        nsfwBody.innerHTML = "";
+      }
+    }
+
+    function openOverlay(id, pushHistory = true) {
+      hideAllOverlays();
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      if (pushHistory) {
+        overlayDepth += 1;
+        history.pushState({ pawOverlay: id, depth: overlayDepth }, "", "#view");
+      }
+    }
+
+    function closeAllOverlays(goBackIfPushed = false) {
+      hideAllOverlays();
+      if (goBackIfPushed && overlayDepth > 0 && window.location.hash === "#view") {
+        overlayDepth = Math.max(0, overlayDepth - 1);
+        history.back();
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      overlayDepth = Math.max(0, overlayDepth - 1);
+      hideAllOverlays();
+    });
+
+    function logClickToDiscord(label, target) {
+      const endpoint = `${WORKER_URL.replace(/\/$/, "")}/click`;
+      const payload = JSON.stringify({
+        label,
+        target,
+        page: window.location.href
+      });
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       const text = document.getElementById("toast-msg");
@@ -849,17 +868,6 @@
       }, 2400);
     }
 
-    function toggleModal(id, open) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (id === "avatar-modal" && open) {
-        const input = document.getElementById("cfg-worker-url");
-        if (input) input.value = WORKER_URL;
-      }
-      el.classList.toggle("hidden", !open);
-      el.classList.toggle("flex", open);
-    }
-
     function toggleLogDrawer() {
       const drawer = document.getElementById("comment-log-drawer");
       if (drawer) drawer.classList.toggle("hidden");
@@ -867,20 +875,19 @@
 
     function openNsfwPrompt() {
       logClickToDiscord("NSFW button", window.location.href + "#nsfw-prompt");
-      const modal = document.getElementById("nsfw-modal");
       const title = document.getElementById("nsfw-modal-title");
       const body = document.getElementById("nsfw-modal-body");
-      if (!modal || !body) return;
       if (title) title.textContent = "age check :3";
-      body.innerHTML = `
-        <p class="font-pixel text-sm text-[#f3e6f7]">Are you over 18?</p>
-        <div class="mt-4 flex justify-center gap-3">
-          <button type="button" onclick="playRickrollInPage()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">Yes</button>
-          <button type="button" onclick="closeNsfwModal()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">No</button>
-        </div>
-      `;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      if (body) {
+        body.innerHTML = `
+          <p class="font-pixel text-sm text-[#f3e6f7]">Are you over 18?</p>
+          <div class="mt-4 flex justify-center gap-3">
+            <button type="button" onclick="playRickrollInPage()" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">Yes</button>
+            <button type="button" onclick="closeAllOverlays(true)" class="y2k-btn px-4 py-1.5 font-pixel text-[10px]">No</button>
+          </div>
+        `;
+      }
+      openOverlay("nsfw-modal");
     }
 
     function playRickrollInPage() {
@@ -895,37 +902,15 @@
       }
     }
 
-    function closeNsfwModal() {
-      const modal = document.getElementById("nsfw-modal");
-      const body = document.getElementById("nsfw-modal-body");
-      if (body) body.innerHTML = "";
-      if (modal) {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
-    }
-
     function openLightbox(src, caption, isVideo) {
-      const modal = document.getElementById("lightbox-modal");
       const body = document.getElementById("lightbox-body");
       const label = document.getElementById("lightbox-caption");
-      if (!modal || !body) return;
+      if (!body) return;
       if (label) label.textContent = caption || "preview :3";
       body.innerHTML = isVideo
         ? `<video src="${escapeHtml(src)}" autoplay loop controls playsinline class="max-h-[65vh] w-auto max-w-full rounded"></video>`
         : `<img src="${escapeHtml(src)}" alt="${escapeHtml(caption || "preview")}" class="max-h-[65vh] w-auto max-w-full rounded object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeLightbox() {
-      const modal = document.getElementById("lightbox-modal");
-      const body = document.getElementById("lightbox-body");
-      if (body) body.innerHTML = "";
-      if (modal) {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
+      openOverlay("lightbox-modal");
     }
 
     function togglePawTrail() {
@@ -948,11 +933,7 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeLightbox();
-        closeNsfwModal();
-        ["about-modal", "sona-modal", "avatar-modal", "gif-modal"].forEach((id) => toggleModal(id, false));
-      }
+      if (e.key === "Escape") closeAllOverlays(true);
     });
 
     function normalizeGifUrl(url) {
@@ -1026,7 +1007,7 @@
       pins.unshift({ url: normalizeGifUrl(url), caption, rot: `${(Math.random() * 6 - 3).toFixed(1)}deg` });
       localStorage.setItem(GIF_PINS_KEY, JSON.stringify(pins.slice(0, 12)));
       renderGifPins();
-      toggleModal("gif-modal", false);
+      closeAllOverlays(true);
       showToast("pinned! :3");
     }
 
@@ -1202,17 +1183,6 @@
       } catch (err) {
         console.error("Steam sync failed:", err);
       }
-    }
-
-    function saveWorkerConfig() {
-      const val = (document.getElementById("cfg-worker-url")?.value || "").trim();
-      if (val) {
-        WORKER_URL = val;
-        localStorage.setItem("paw_worker_url", WORKER_URL);
-      }
-      toggleModal("avatar-modal", false);
-      syncSteamData();
-      showToast("worker saved! :3");
     }
 
     renderGifPins();
