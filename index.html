@@ -679,15 +679,14 @@
   <div id="sona-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeAllOverlays(true)">
     <div class="y2k-box max-h-[90vh] w-full max-w-xl overflow-y-auto">
       <div class="y2k-header flex items-center justify-between">
-        <span class="font-pixel text-xs">my fursona :3</span>
+        <span class="font-pixel text-xs">my sona :3</span>
         <button type="button" onclick="closeAllOverlays(true)" class="font-pixel text-xs">X</button>
       </div>
       <div class="space-y-4 p-4 text-xs leading-relaxed text-[#f3e6f7]">
-        <div class="lace-box grid grid-cols-2 gap-x-4 gap-y-1 p-3 font-retro text-base text-[#c4a3d4]">
+        <div class="lace-box grid grid-cols-1 gap-x-4 gap-y-1 p-3 font-retro text-base text-[#c4a3d4] sm:grid-cols-2">
           <div><span class="text-[#e8a4c9]">species:</span> deer</div>
           <div><span class="text-[#e8a4c9]">glasses:</span> blue frames</div>
-          <div><span class="text-[#e8a4c9]">outfit:</span> dark button-up</div>
-          <div><span class="text-[#e8a4c9]">vibe:</span> cozy &amp; mischievous &gt;w&lt;</div>
+          <div class="sm:col-span-2"><span class="text-[#e8a4c9]">vibe:</span> cozy &amp; mischievous &gt;w&lt;</div>
         </div>
         <p class="text-[#e8dbf0]">
           Click any picture below to view it full screen! (The spicy one is blurred so you don't get jumpscared :3)
@@ -695,12 +694,12 @@
 
         <div class="grid grid-cols-2 gap-3">
           <button type="button" onclick="openLightbox('./deer3.jpg', 'deer sona — chill :3', false)" class="polaroid text-left">
-            <img src="./deer3.jpg" alt="deer3" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" onerror="this.onerror=null;this.src=FALLBACK_AVATAR_SVG" />
+            <img src="./deer3.jpg" alt="deer3" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" onerror="this.onerror=null;this.src='https://placehold.co/320x180/2a183b/e8a4c9?text=deer3.jpg';" />
             <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">deer3.jpg</div>
           </button>
 
           <button type="button" onclick="openLightbox('./deer1 (2).jpg', 'deer sona — wink ^w^', false)" class="polaroid text-left">
-            <img src="./deer1 (2).jpg" alt="deer1" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" onerror="this.onerror=null;this.src=FALLBACK_AVATAR_SVG" />
+            <img src="./deer1 (2).jpg" alt="deer1" class="h-32 w-full rounded-sm bg-[#140b1c] object-cover" onerror="this.onerror=null;this.src='https://placehold.co/320x180/2a183b/e8a4c9?text=deer1+(2).jpg';" />
             <div class="mt-1 text-center font-retro text-xs text-[#e8a4c9]">deer1 (2).jpg</div>
           </button>
 
@@ -776,6 +775,7 @@
     let latestSteamComments = [];
     let steamPage = 0;
     let overlayDepth = 0;
+    let ignoreNextPopstate = false;
     const GAMES_PER_PAGE = 4;
 
     const PERSONA_LABELS = {
@@ -809,32 +809,39 @@
       const lbBody = document.getElementById("lightbox-body");
       if (lbBody) lbBody.innerHTML = "";
       const nsfwBody = document.getElementById("nsfw-modal-body");
-      if (nsfwBody && !document.getElementById("nsfw-modal")?.classList.contains("flex")) {
-        nsfwBody.innerHTML = "";
-      }
+      if (nsfwBody) nsfwBody.innerHTML = "";
     }
 
-    function openOverlay(id, pushHistory = true) {
+    function openOverlay(id) {
       hideAllOverlays();
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove("hidden");
       el.classList.add("flex");
-      if (pushHistory) {
-        overlayDepth += 1;
+      overlayDepth += 1;
+      try {
         history.pushState({ pawOverlay: id, depth: overlayDepth }, "", "#view");
-      }
+      } catch {}
     }
 
     function closeAllOverlays(goBackIfPushed = false) {
       hideAllOverlays();
-      if (goBackIfPushed && overlayDepth > 0 && window.location.hash === "#view") {
+      if (goBackIfPushed && overlayDepth > 0) {
         overlayDepth = Math.max(0, overlayDepth - 1);
-        history.back();
+        ignoreNextPopstate = true;
+        try {
+          history.back();
+        } catch {
+          ignoreNextPopstate = false;
+        }
       }
     }
 
     window.addEventListener("popstate", () => {
+      if (ignoreNextPopstate) {
+        ignoreNextPopstate = false;
+        return;
+      }
       overlayDepth = Math.max(0, overlayDepth - 1);
       hideAllOverlays();
     });
@@ -875,6 +882,7 @@
 
     function openNsfwPrompt() {
       logClickToDiscord("NSFW button", window.location.href + "#nsfw-prompt");
+      openOverlay("nsfw-modal");
       const title = document.getElementById("nsfw-modal-title");
       const body = document.getElementById("nsfw-modal-body");
       if (title) title.textContent = "age check :3";
@@ -887,7 +895,6 @@
           </div>
         `;
       }
-      openOverlay("nsfw-modal");
     }
 
     function playRickrollInPage() {
@@ -903,14 +910,14 @@
     }
 
     function openLightbox(src, caption, isVideo) {
+      openOverlay("lightbox-modal");
       const body = document.getElementById("lightbox-body");
       const label = document.getElementById("lightbox-caption");
       if (!body) return;
       if (label) label.textContent = caption || "preview :3";
       body.innerHTML = isVideo
         ? `<video src="${escapeHtml(src)}" autoplay loop controls playsinline class="max-h-[65vh] w-auto max-w-full rounded"></video>`
-        : `<img src="${escapeHtml(src)}" alt="${escapeHtml(caption || "preview")}" class="max-h-[65vh] w-auto max-w-full rounded object-contain" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}'" />`;
-      openOverlay("lightbox-modal");
+        : `<img src="${escapeHtml(src)}" alt="${escapeHtml(caption || "preview")}" class="max-h-[65vh] w-auto max-w-full rounded object-contain" onerror="this.onerror=null;this.src='https://placehold.co/480x320/2a183b/e8a4c9?text=image+not+found';" />`;
     }
 
     function togglePawTrail() {
@@ -1192,4 +1199,3 @@
   </script>
 </body>
 </html>
-``` >^<<<
